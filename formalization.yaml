@@ -1,0 +1,265 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-420743"
+  description: >-
+    Lean 4 formalization resolving MathOverflow question 420743 in the negative and proving a sharp
+    dimension dichotomy for monohedral facet-to-facet tilings of real hyperbolic n-space (compact,
+    paracompact, or noncompact, allowing reflections in O^+(1, n)) by non-hemi convex uniform
+    n-polytopes: universal tilability holds if and only if n = 2 or n = 3, witnessed for n >= 4 by
+    infinitely many uniform (p, q)-duoprisms (starting at D_{7, 14}) and their hyperprisms, with
+    projective duoprism rigidity, D_{p, p} proper-ridge classification, and grand-antiprism golden
+    dihedral resonance.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+
+classification:
+  arxiv:
+    - "math.MG"
+  msc2020:
+    - "51M10"
+    - "51M20"
+    - "52B15"
+    - "52C22"
+
+sources:
+  - id: "proof-paper"
+    type: "original-proof"
+    title: >-
+      Hyperbolic Space Tilings by Non-Hemi Uniform Polytopes: Sharp Dimension Dichotomy, Duoprism
+      Obstructions, and Golden Dihedral Resonance
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    year: 2026
+    relationship: "other"
+    author_endorsement: "participated"
+    notes: >-
+      Complete proof and exposition included in paper/mathoverflow_420743.tex and
+      paper/mathoverflow_420743.pdf.
+  - id: "mo-420743"
+    type: "forum"
+    title: "Can every non-hemi uniform polytope tile hyperbolic space?"
+    authors:
+      - "Daniel Sebald"
+    year: 2022
+    url: "https://mathoverflow.net/questions/420743"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      MathOverflow question 420743 (asked April 20, 2022), asking whether every uniform polytope
+      that is not a hemipolytope can tile hyperbolic space on its own (allowing compact,
+      paracompact, and noncompact tilings), including comments by Joseph O'Rourke, Daniel Sebald,
+      Sam Nead, and Ian Agol.
+  - id: "coxeter-1956"
+    type: "proceedings"
+    title: "Regular honeycombs in hyperbolic space"
+    authors:
+      - "H. S. M. Coxeter"
+    year: 1956
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Proceedings of the International Congress of Mathematicians (Amsterdam, 1954), vol. III,
+      Noordhoff, Groningen, 1956, 155-169: classical theory of compact, paracompact, and noncompact
+      regular hyperbolic honeycombs.
+  - id: "conway-guy-1967"
+    type: "proceedings"
+    title: "Four-dimensional Archimedean polytopes"
+    authors:
+      - "J. H. Conway"
+      - "M. J. T. Guy"
+    year: 1967
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Proceedings of the Colloquium on Convexity (Copenhagen, 1965), Kobenhavns Univ. Mat. Inst.,
+      Copenhagen, 1967, 38-39: introduces the 100-vertex, 320-facet grand antiprism whose
+      hyperbolic dihedral parameters exhibit the golden resonance of Theorem 6.1.
+  - id: "ratcliffe-2019"
+    type: "book"
+    title: "Foundations of Hyperbolic Manifolds"
+    authors:
+      - "J. G. Ratcliffe"
+    year: 2019
+    url: "https://doi.org/10.1007/978-3-030-31597-9"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    notes: >-
+      Graduate Texts in Mathematics, vol. 149, 3rd ed., Springer, Cham, 2019: reference for the
+      orthochronous Lorentz group O^+(1, n), the Beltrami-Klein projective model, and hyperbolic
+      polyhedra and dihedral angles.
+
+status:
+  scope: >-
+    Complete axiom-free proof of the negative answer to MathOverflow question 420743 and the sharp
+    dimension dichotomy across all dimensions n >= 2: every non-hemi convex uniform n-polytope
+    admits a locally finite monohedral facet-to-facet tiling of real hyperbolic n-space (allowing
+    compact, paracompact, and noncompact radial Beltrami-Klein scales and arbitrary congruence
+    families in O^+(1, n) including reflections) if and only if n = 2 or n = 3. Includes a
+    classification-free hyperideal Schottky-Coxeter reflection tiling for all uniform polygons and
+    uniform polyhedra (establishing Ian Agol's 2022 conjecture), infinite families of non-tiling
+    uniform 4-dimensional duoprisms D_{p, q} (p >= 7, cot(pi/p)^2 <= (2 cos(2 pi/p) - 1) cot(pi/q)^2,
+    starting at 98-vertex D_{7, 14}), all-dimension non-tiling hyperprisms D_{7, 14} x [-1, 1]^(n-4)
+    for n >= 4, Lorentz-Cartan fixed-point and intrinsic projective-hyperbolic rigidity of uniform
+    (p, q)-duoprisms, exact classification p in {4, 6, 8} of proper-ridge dihedrally integral equal
+    duoprisms D_{p, p} (recovering Wendy Krieger's compact D_{8, 8} scale), and golden-ratio
+    dihedral resonance and tetrahedral-ridge Diophantine isolation for the Conway-Guy grand
+    antiprism parameters (without a separate combinatorial hull formalization of the 320-facet
+    grand antiprism). Non-convex star polytopes are outside scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind multi-agent proving harness"
+      tool_setup: >-
+        Gemini multi-agent system performing mathematical proof discovery, Lean 4 formalization,
+        independent kernel and comparator verification, and companion AMS LaTeX paper authoring.
+      cost:
+        spend_usd: "not tracked"
+        hardware: "cloud compute"
+      prompting_notes: >-
+        Problem sourced from MathOverflow question 420743 by Daniel Sebald; formalized from first
+        principles using solely Mathlib.Analysis.InnerProductSpace.PiL2 without sorry, decide
+        tactic, native_decide, heartbeat overrides, or custom axioms, and audited independently.
+  spend_usd: "not tracked"
+  notes: >-
+    Human author directed problem selection, prior-art verification, and submission review; Gemini
+    agents developed the proofs and Lean 4 formalization in Mathoverflow420743.lean and prepared
+    paper/mathoverflow_420743.tex.
+
+fidelity:
+  divergences: >-
+    None for the negative resolution: IsUniformPolytope formalizes convex uniform n-polytopes
+    recursively via vertex-transitivity under Euclidean affine isometries and uniform facets (with
+    common edge length at n = 2), IsHemipolytope formalizes circumcenter incidence on a facet
+    hyperplane, and TilesHyperbolicSpace quantifies over all circumcenters c, all positive radial
+    Beltrami-Klein scales s > 0 with s * d < 1 and nonempty hyperbolic facets (covering compact,
+    ideal paracompact, and hyperideal noncompact prototiles), arbitrary index types, and arbitrary
+    locally finite facet-to-facet families in the full orthochronous Lorentz group O^+(1, n)
+    (with intrinsic duoprism scale rigidity proved in projective_duoprism_hyperbolic_rigidity).
+    Restricting to convex uniform polytopes strengthens the disproof while matching the standard
+    convex scope of the n = 2, 3 positive theorems; grand_antiprism_golden_resonance formalizes the
+    exact algebraic and Diophantine dihedral system of the Conway-Guy grand antiprism parameters.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >-
+    Independently checked against Challenge.lean using lean4export and comparator, audited with
+    leanchecker, verified to depend only on propext, Classical.choice, and Quot.sound, and built
+    with warningAsError and the Mathlib standard linter set enabled.
+
+alignment:
+  definitions:
+    - source: "Section 1.2 (Convex uniform polytopes and hemipolytopes)"
+      lean: "Mathoverflow420743.IsUniformPolytope"
+      module: "Mathoverflow420743"
+      note: >-
+        Recursive definition of convex uniform n-polytopes in R^n, with companions IsPolytopeFacet,
+        IsCircumcenter, and IsHemipolytope.
+    - source: "Section 1.2, Equations (1.1)-(1.2) (Orthochronous Lorentz group and Beltrami-Klein model)"
+      lean: "Mathoverflow420743.IsHyperbolicIsometry"
+      module: "Mathoverflow420743"
+      note: >-
+        Full hyperbolic isometry group O^+(1, n) including reflections, with companions
+        minkowskiInner, kleinBall, and kleinAct.
+    - source: "Section 1.2, Equation (1.3) (Monohedral facet-to-facet hyperbolic tilings)"
+      lean: "Mathoverflow420743.TilesHyperbolicSpace"
+      module: "Mathoverflow420743"
+      note: >-
+        Locally finite monohedral facet-to-facet tiling of H^n across compact, ideal, and
+        hyperideal scales, with IsFacetSupport, hypTile, hypTileInterior, hypFacet, and
+        hypDihedralAngle.
+    - source: "Sections 2, 4, 5, and 6 (Uniform duoprisms, hyperprisms, and admissibility predicates)"
+      lean: "Mathoverflow420743.duoprism"
+      module: "Mathoverflow420743"
+      note: >-
+        Uniform (p, q)-duoprism in R^4 of edge length 2, with companions duoprismVertex,
+        duoprismHyperprismVertex, duoprismHyperprism, goldenRatio, IsEqualDuoprismProperAdmissible,
+        and IsProjectiveUniformDuoprism.
+  statements:
+    - source: "Theorem 2.1 (Lorentzian Cartan fixed point and orthogonalization)"
+      lean: "Mathoverflow420743.lorentz_cartan_fixed_point"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Every nonempty finite composition-closed subset of O^+(1, n) fixes a point of kleinBall n
+        and conjugates via an O^+(1, n) boost into the orthogonal stabilizer O(n).
+    - source: "Theorem 2.2 (Projective-hyperbolic rigidity of uniform duoprisms)"
+      lean: "Mathoverflow420743.projective_duoprism_hyperbolic_rigidity"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Every intrinsically uniform projective-hyperbolic (p, q)-duoprism (p, q >= 3) is carried
+        pointwise by an element of O^+(1, 4) onto s * duoprismVertex p q for some s > 0.
+    - source: "Theorem 3.1 (Every non-hemi convex uniform polygon tiles H^2)"
+      lean: "Mathoverflow420743.uniform_polygon_tiles_hyperbolic_plane"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Every non-hemi convex uniform 2-polytope admits a monohedral facet-to-facet tiling of H^2.
+    - source: "Theorem 3.2 (Every non-hemi convex uniform polyhedron tiles H^3)"
+      lean: "Mathoverflow420743.uniform_polyhedron_tiles_hyperbolic_three_space"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Classification-free proof that every non-hemi convex uniform 3-polytope admits a locally
+        finite monohedral facet-to-facet tiling of H^3.
+    - source: "Theorem 4.1 (Infinite family of non-tiling four-dimensional uniform duoprisms)"
+      lean: "Mathoverflow420743.duoprism_uniform_nonhemi_and_no_hyperbolic_tiling"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        For p >= 7, q >= 3 with cot(pi/p)^2 <= (2 cos(2 pi/p) - 1) cot(pi/q)^2 (infinitely many q
+        for each p >= 7, including (7, 14) with 98 vertices), duoprism p q is a non-hemi convex
+        uniform 4-polytope admitting no monohedral tiling of H^4.
+    - source: "Theorem 4.2 (All-dimension non-tiling duoprism hyperprisms)"
+      lean: "Mathoverflow420743.duoprism_hyperprism_no_hyperbolic_tiling"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        For every n >= 4, duoprismHyperprism n 7 14 is a non-hemi convex uniform n-polytope
+        admitting no monohedral tiling of H^n.
+    - source: "Theorem 5.1 (Proper-ridge classification of equal uniform duoprisms)"
+      lean: "Mathoverflow420743.equal_duoprism_proper_ridge_classification"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        For p >= 3, duoprism p p admits a proper-ridge dihedrally integral scale if and only if
+        p in {4, 6, 8}, with explicit witnesses for p = 4, 6, and 8.
+    - source: "Theorem 6.1 (Golden-ratio dihedral resonance and Diophantine isolation)"
+      lean: "Mathoverflow420743.grand_antiprism_golden_resonance"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Uniqueness of s_* = sqrt(4 / phi^3), simultaneous lock of the four dihedral angles to
+        (2 pi/3, 3 pi/5, 4 pi/5, pi/2), and unique solution (0, 2, 0, 0) of the tetrahedral-ridge
+        angle-sum equation.
+    - source: "Theorem 7.1 (Sharp hyperbolic tiling dimension dichotomy)"
+      lean: "Mathoverflow420743.hyperbolic_tiling_dimension_dichotomy"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        For every n >= 2, every non-hemi convex uniform n-polytope tiles H^n if and only if n = 2
+        or n = 3.
+    - source: "Theorem 7.2 (Negative resolution of MathOverflow question 420743)"
+      lean: "Mathoverflow420743.not_every_nonhemi_uniform_polytope_tiles_hyperbolic_space"
+      module: "Mathoverflow420743"
+      status: "proved"
+      note: >-
+        Refutes the universal statement that every non-hemi convex uniform n-polytope (n >= 2)
+        tiles hyperbolic n-space on its own.

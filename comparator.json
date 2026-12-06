@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow420743.lorentz_cartan_fixed_point",
+    "Mathoverflow420743.projective_duoprism_hyperbolic_rigidity",
+    "Mathoverflow420743.uniform_polygon_tiles_hyperbolic_plane",
+    "Mathoverflow420743.uniform_polyhedron_tiles_hyperbolic_three_space",
+    "Mathoverflow420743.duoprism_uniform_nonhemi_and_no_hyperbolic_tiling",
+    "Mathoverflow420743.duoprism_hyperprism_no_hyperbolic_tiling",
+    "Mathoverflow420743.equal_duoprism_proper_ridge_classification",
+    "Mathoverflow420743.grand_antiprism_golden_resonance",
+    "Mathoverflow420743.hyperbolic_tiling_dimension_dichotomy",
+    "Mathoverflow420743.not_every_nonhemi_uniform_polytope_tiles_hyperbolic_space"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

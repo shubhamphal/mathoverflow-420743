@@ -1,0 +1,602 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage[expansion=false]{microtype}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks,bookmarks=false]{hyperref}
+
+\urlstyle{same}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+
+\newcommand{\leandecl}[1]{\href{https://github.com/shubhamphal/mathoverflow-420743/blob/main/Mathoverflow420743.lean\#L#1}{\texttt{Mathoverflow420743.\allowbreak lean:\allowbreak\#L#1}}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\begin{document}
+
+\title[Hyperbolic Space Tilings by Non-Hemi Uniform Polytopes]{Hyperbolic Space Tilings by Non-Hemi Uniform Polytopes:\\Sharp Dimension Dichotomy, Duoprism Obstructions,\\and Golden Dihedral Resonance}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 52C22, 51M10; Secondary 52B15, 51M20}
+\keywords{Hyperbolic tiling, hyperbolic honeycomb, uniform polytope, hemipolytope, Beltrami--Klein model, orthochronous Lorentz group, Schottky reflection group, uniform duoprism, duoprism hyperprism, dihedral angle, grand antiprism}
+
+\begin{abstract}
+We determine the dimensions $n \ge 2$ in which every convex uniform $n$-polytope (equivalently, every non-hemi convex uniform $n$-polytope) admits a monohedral facet-to-facet tiling of real hyperbolic $n$-space $\mathbb{H}^n$, allowing compact, paracompact (ideal), and noncompact (hyperideal) radial Beltrami--Klein realizations and arbitrary congruence groups inside the full orthochronous Lorentz group $\mathrm{O}^+(1, n)$, including orientation-reversing reflections. We prove a sharp dimension dichotomy across all $n \ge 2$: universal monohedral tilability holds if and only if $n \in \{2, 3\}$, resolving the general question in the negative for every dimension $n \ge 4$ while establishing the three-dimensional positive case in complete classification-free generality.
+
+In dimensions $n = 2$ and $n = 3$, without invoking the enumeration of the uniform polyhedra, we show that every convex uniform $n$-polytope has a positive hyperideal scale at which all facet hyperplanes meet $\mathbb{H}^n$ with pairwise disjoint closures in the closed Beltrami--Klein disk, so that the Lorentzian reflections across the facet walls generate a discrete free Coxeter group whose ping-pong orbit tiles $\mathbb{H}^n$ facet-to-facet; for $n = 3$, uniform equality of all edge lengths is established directly by vertex-centered spherical inversion and antipodal facet separation. In dimension $n = 4$, writing $d_r = \cot(\pi/r)$, we prove that every uniform duoprism $D_{p, q}$ with $p \ge 7$, $q \ge 3$, and $d_p^2 \le (2\cos(2\pi/p) - 1) d_q^2$ is a non-hemi convex uniform $4$-polytope of cardinality $p q$ admitting no monohedral facet-to-facet tiling of $\mathbb{H}^4$ at any radial scale: intrinsic Lorentzian ridge-graph invariants separate the $p$-prism and $q$-prism walls under every facet-gluing element of $\mathrm{O}^+(1, 4)$, forcing every $(p, p)$-ridge cycle to consist purely of $(p, p)$-angles strictly exceeding $2\pi/3$, while an $\mathrm{O}^+(1, 4)$ Cartan fixed-point and projective-rigidity theorem reduces every intrinsically uniform projective-hyperbolic $(p, q)$-duoprism realization to a radial scale of $D_{p, q}$. For each $p \ge 7$ infinitely many $q$ satisfy the obstruction, beginning at $(p, q) = (7, 14)$ with $98$ vertices, and the iterated unit hyperprisms $D_{7, 14} \times [-1, 1]^{n - 4}$ extend non-tilability to every dimension $n \ge 4$ via parity of alternating prism-cap transitions and the angle window $2\theta_{7, C} \in (9\pi/10, \pi)$. Among equal duoprisms $D_{p, p}$ ($p \ge 3$), proper-ridge dihedral integrality holds if and only if $p \in \{4, 6, 8\}$, recovering the compact tesseractic scale $s = \varphi^{-3/2}$, the ideal-square-ridge scale $s = 1/\sqrt{6}$ for $D_{6, 6}$, and the compact octagonal scale $s = \sqrt{5\sqrt{2} - 7}$ with angles $(2\pi/3, \pi/4)$. Finally, for the dihedral parameters of the Conway--Guy grand antiprism, we establish a golden-ratio resonance at the unique pentagonal-ridge integrality scale $s_* = 2/\varphi^{3/2} = 2\sqrt{\sqrt{5} - 2}$, where four facet-pair angles lock simultaneously to $(2\pi/3, 3\pi/5, 4\pi/5, \pi/2)$ and the tetrahedral-ridge Diophantine equation admits the unique nonnegative integer solution $(k_1, k_2, k_3, k_4) = (0, 2, 0, 0)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{Background and problem statement}\label{subsec:bg}
+
+In April 2022, Daniel Sebald~\cite{Seb22} asked whether every uniform polytope that is not a hemipolytope can tile hyperbolic space monohedrally on its own. In the ensuing discussion on~\cite{Seb22}, Joseph O'Rourke and Daniel Sebald clarified that each single prototile is required to tile a hyperbolic space of its own dimension via isometric copies meeting facet-to-facet (allowing reflections as well as orientation-preserving motions), and that hemipolytopes---non-orientable star polyhedra such as the tetrahemihexahedron whose equatorial faces pass through the circumcenter~\cite{CLM54}---are excluded because central faces prevent the formation of an enclosed positive-inradius hyperbolic cell. Daniel Sebald observed that compact hyperbolic tilings can arise by shrinking a uniform polytope radially in projective hyperbolic space until its dihedral angles decrease to integer submultiples of $2\pi$ (and noted that allowing ideal or hyperideal vertices extends the range further, as illustrated by shrinking the equilateral triangle across all acute angles down to the ideal triangle of angle $0$), Sam Nead highlighted the role of non-regular uniform polytopes whose distinct facet types carry unequal inradii, and Ian Agol proposed that every three-dimensional uniform polyhedron should admit a noncompact hyperideal tiling of $\mathbb{H}^3$ by pulling its vertices outside the sphere at infinity until the facet planes separate completely in $\overline{\mathbb{H}^3}$, enabling a free reflection construction, while remarking that the corresponding higher-dimensional problem is substantially more restrictive because codimension-$2$ ridges can continue to intersect inside $\mathbb{H}^n$ after vertices leave the closed disk.
+
+Classical hyperbolic honeycomb theory classifies the regular and Coxeter-reflection honeycombs~\cite{Cox56,Cox73,Joh18,Rat19,Vin85}: in particular, regular Coxeter tilings vanish in sufficiently high dimensions~\cite{Cox56,Vin85}, whereas non-regular uniform polytopes introduce genuinely new phenomena even in dimension $4$, including multi-parameter families of uniform duoprisms $D_{p, q}$~\cite{Cox73,Joh18}, exceptional compact non-Wythoffian polytopes such as the Conway--Guy grand antiprism~\cite{CG67,Cox85}, and sporadic compact uniform tilings such as the octagonal duoprismatic tetracomb of $D_{8, 8}$ noted by Wendy Krieger, in which three octagonal prisms meet around each octagonal ridge at dihedral angle $2\pi/3$ and eight octagonal prisms meet around each square ridge at dihedral angle $\pi/4$. When noncompact hyperideal realizations and arbitrary non-Coxeter facet-to-facet gluings in $\mathrm{O}^+(1, n)$ are permitted alongside compact and ideal honeycombs, neither the universal three-dimensional positive statement nor an unconditional negative answer in dimensions $n \ge 4$ can be read off from the Coxeter classification alone: on the one hand, an irregular vertex figure breaks spherical reflection symmetry; on the other hand, in a general monohedral tiling one cannot assume that congruent copies meet by facet reflections or preserve combinatorial facet labels beyond what is forced by intrinsic hyperbolic isometry of facets and ridges.
+
+\subsection{Geometric model, definitions, and scope}\label{subsec:model}
+
+We formulate the problem cleanly for convex uniform polytopes across all dimensions $n \ge 2$ using the Beltrami--Klein projective model of hyperbolic $n$-space~\cite{Gru03,Joh18,Rat19}. Let $\mathbb{R}^n$ carry its standard Euclidean inner product $\langle \cdot, \cdot \rangle$ and norm $\|\cdot\|$.
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item \emph{Convex uniform polytopes and hemipolytopes.} Given a finite point set $V \subset \mathbb{R}^n$, a subset $F \subseteq V$ is a \emph{polytope facet} of $V$ if there exist a unit vector $u \in \mathbb{R}^n$ ($\|u\| = 1$) and $d \in \mathbb{R}$ such that $\langle u, v \rangle \le d$ for all $v \in V$, $F = \{v \in V : \langle u, v \rangle = d\}$, and $\dim \mathrm{aff}(F) = n - 1$~\cite{Gru03}. By recursion on $n$, a finite set $V \subset \mathbb{R}^n$ is a \emph{convex uniform $n$-polytope} if: for $n = 0$, $|V| = 1$; for $n = 1$, $|V| = 2$; and for $n = k + 2 \ge 2$, $V$ is nonempty with $\dim \mathrm{aff}(V) = n$, the Euclidean symmetry group of $V$ acts transitively on $V$ (for all $v, w \in V$ there is an isometric equivalence $e : \mathbb{R}^n \to \mathbb{R}^n$ preserving $V$ with $e(v) = w$), every polytope facet $F$ of $V$ is the image of a convex uniform $(n - 1)$-polytope under an affine isometry $\mathbb{R}^{n - 1} \to \mathbb{R}^n$, and when $n = 2$ all $1$-dimensional facets (edges) share a single positive length $a > 0$ (preventing non-regular rectangles, whose two parallel pairs of edges are individually uniform $1$-polytopes of unequal lengths; for $n \ge 3$ equal edge lengths follow automatically from uniformity of the $(n - 1)$-facets). A point $c \in \mathbb{R}^n$ is a \emph{circumcenter} of $V$ if there exists $R > 0$ with $\|v - c\| = R$ for all $v \in V$, and $V$ is a \emph{hemipolytope} if $V$ has a circumcenter $c$ and a polytope facet $F$ with $c \in \mathrm{aff}(F)$~\cite{CLM54,Joh18}. (Every convex uniform $n$-polytope with $n \ge 2$ admits a unique circumcenter---its vertex centroid---and strictly positive facet offsets, hence is automatically non-hemi; keeping the explicit hypothesis that $V$ is not a hemipolytope directly mirrors the phrasing of~\cite{Seb22}.)
+\item \emph{Orthochronous Lorentz group and Beltrami--Klein model.} Endow $\mathbb{R}^{1, n} = \mathbb{R} \times \mathbb{R}^n$ with the Minkowski bilinear form
+\begin{equation}\label{eq:1}
+[x, y] = -x_0 y_0 + \langle \mathbf{x}, \mathbf{y} \rangle, \qquad x = (x_0, \mathbf{x}),\; y = (y_0, \mathbf{y}) \in \mathbb{R} \times \mathbb{R}^n.
+\end{equation}
+The \emph{orthochronous Lorentz group} $\mathrm{O}^+(1, n)$ consists of all $\mathbb{R}$-linear endomorphisms $g : \mathbb{R}^{1, n} \to \mathbb{R}^{1, n}$ such that $[g x, g y] = [x, y]$ for all $x, y \in \mathbb{R}^{1, n}$ and $(g(1, 0))_0 > 0$~\cite{Rat19}. Note that every such $g$ is automatically invertible and preserves the future timelike cone $\{x \in \mathbb{R}^{1, n} : [x, x] < 0,\, x_0 > 0\}$, and that $\mathrm{O}^+(1, n)$ contains all orientation-reversing hyperbolic reflections as well as the identity component $\mathrm{SO}^+(1, n)$. It acts on the open Beltrami--Klein ball $\mathbb{K}^n = \{\mathbf{x} \in \mathbb{R}^n : \|\mathbf{x}\| < 1\}$ by
+\begin{equation}\label{eq:2}
+\kappa_g(\mathbf{x}) = \frac{(g(1, \mathbf{x}))_{\mathrm{sp}}}{(g(1, \mathbf{x}))_0}, \qquad g(1, \mathbf{x}) = \bigl((g(1, \mathbf{x}))_0, (g(1, \mathbf{x}))_{\mathrm{sp}}\bigr),
+\end{equation}
+preserving hyperbolic distance, geodesic hyperplanes, and dihedral angles~\cite{Rat19}.
+\item \emph{Radial hyperbolic realizations and monohedral facet-to-facet tilings.} Given $V \subset \mathbb{R}^n$ with circumcenter $c$, a pair $(u, d) \in \mathbb{R}^n \times \mathbb{R}$ is a \emph{centered facet support} of $(V, c)$ if $\|u\| = 1$, $\langle u, v - c \rangle \le d$ for all $v \in V$, and $F_{u, d} = \{v \in V : \langle u, v - c \rangle = d\}$ has $\dim \mathrm{aff}(F_{u, d}) = n - 1$; we denote the set of centered facet supports by $\mathcal{S}(V, c)$. At radial projective scale $s > 0$, the \emph{hyperbolic prototile}, its \emph{open interior}, and its \emph{hyperbolic facet} for $(u, d) \in \mathcal{S}(V, c)$ are
+\begin{equation}\label{eq:3}
+\begin{aligned}
+T(V, c, s) &= \{\mathbf{x} \in \mathbb{K}^n : \forall (u, d) \in \mathcal{S}(V, c),\; \langle u, \mathbf{x} \rangle \le s d\}, \\
+T^\circ(V, c, s) &= \{\mathbf{x} \in \mathbb{K}^n : \forall (u, d) \in \mathcal{S}(V, c),\; \langle u, \mathbf{x} \rangle < s d\}, \\
+\Phi_{u, d}(V, c, s) &= \{\mathbf{x} \in T(V, c, s) : \langle u, \mathbf{x} \rangle = s d\}.
+\end{aligned}
+\end{equation}
+Because Euclidean projective scaling $\mathbf{v} - c \mapsto s(\mathbf{v} - c)$ commutes with the full point stabilizer $\mathrm{O}(n) \subset \mathrm{O}^+(1, n)$ of the origin $0 \in \mathbb{K}^n$ and maps every supporting hyperplane $\langle u, \mathbf{y} \rangle = d$ to a totally geodesic hyperbolic hyperplane $\{\mathbf{x} \in \mathbb{K}^n : \langle u, \mathbf{x} \rangle = s d\}$ whenever $0 < s d < 1$, a single parameter $s > 0$ encompasses all three classical regimes simultaneously: \emph{compact} tiles ($s R < 1$, all vertices in $\mathbb{K}^n$), \emph{paracompact} or \emph{ideal} tiles ($s R = 1$, all vertices on $\partial \mathbb{K}^n = S^{n - 1}$), and \emph{noncompact} or \emph{hyperideal} tiles ($s R > 1$ with $s d < 1$ for every $(u, d) \in \mathcal{S}(V, c)$, all vertices strictly outside $\overline{\mathbb{K}^n}$ while every facet wall still meets $\mathbb{K}^n$). We say that $V$ \emph{tiles $\mathbb{H}^n$} if there exist a circumcenter $c$ of $V$, a scale $s > 0$, an index type $I$, and a family $(g_i)_{i \in I}$ in $\mathrm{O}^+(1, n)$ such that:
+\begin{itemize}[leftmargin=1.6em]
+\item for every $(u, d) \in \mathcal{S}(V, c)$, we have $s d < 1$ and $\Phi_{u, d}(V, c, s) \ne \varnothing$ (every combinatorial facet realizes a genuine hyperbolic facet of the prototile);
+\item $\mathbb{K}^n = \bigcup_{i \in I} \kappa_{g_i}(T(V, c, s))$ (covering);
+\item the tiling is \emph{locally finite} (every $\mathbf{x} \in \mathbb{K}^n$ has an open neighborhood $U$ such that $\{i \in I : U \cap \kappa_{g_i}(T(V, c, s)) \ne \varnothing\}$ is finite);
+\item $\kappa_{g_i}(T^\circ(V, c, s)) \cap \kappa_{g_j}(T^\circ(V, c, s)) = \varnothing$ whenever $i \ne j$ (disjoint open interiors);
+\item for every $i \in I$ and $(u, d) \in \mathcal{S}(V, c)$, there exist $j \ne i$ and $(u', d') \in \mathcal{S}(V, c)$ such that $\kappa_{g_i}(\Phi_{u, d}(V, c, s)) = \kappa_{g_j}(\Phi_{u', d'}(V, c, s))$ (exact facet-to-facet gluing).
+\end{itemize}
+\end{enumerate}
+
+\emph{Remark on scope and projective rigidity.} We restrict attention to convex uniform polytopes (excluding self-intersecting star polytopes alongside hemipolytopes) and to standard vertex-transitive hyperbolic realizations of their symmetry type via~\eqref{eq:3}, allowing arbitrary non-group and reflection-inclusive congruences $(g_i)_{i \in I} \subset \mathrm{O}^+(1, n)$. Because a uniform duoprism $D_{p, q}$ has a reducible symmetry representation $\mathbb{R}^2 \oplus \mathbb{R}^2$ admitting independent radial scales $(r_1, r_2)$ of the two polygon factors, one might ask whether deforming the aspect ratio $r_1 / r_2$ in $\mathbb{H}^4$ produces additional uniform hyperbolic realizations outside~\eqref{eq:3}. Theorem~\ref{thm:rigid} rules this out completely: the Cartan fixed point of the finite symmetry group $G \subset \mathrm{O}^+(1, 4)$ together with equality of the $\mathrm{O}^+(1, 4)$-invariant projective Lorentz edge lengths forces $r_1 / r_2 = \csc(\pi/p) / \csc(\pi/q)$, so every intrinsically uniform projective-hyperbolic $(p, q)$-duoprism (compact, ideal, or hyperideal) is $\mathrm{O}^+(1, 4)$-congruent to a radial scale $s D_{p, q}$. Finally, our non-tiling proofs in dimensions $n \ge 4$ use the complete, infinite family of uniform duoprisms $D_{p, q}$ (Theorem~\ref{thm:duo}) and the hyperprism family $D_{7, 14} \times [-1, 1]^{n - 4}$ (Theorem~\ref{thm:hprism}); in Section~\ref{sec:grand} (Theorem~\ref{thm:grand}) we complement these with an exact algebraic analysis of the golden-ratio dihedral resonance and tetrahedral-ridge Diophantine isolation of the Conway--Guy grand antiprism parameters, without claiming a separate combinatorial formalization of the $320$-facet grand antiprism hull itself.
+
+\subsection{Summary of main results}\label{subsec:main}
+
+Given facet supports $(u_1, d_1)$ and $(u_2, d_2)$ with $c = \langle u_1, u_2 \rangle$ and $s d_1, s d_2 \in (0, 1)$, the outward unit spacelike Lorentz normals to the walls $\langle u_k, \mathbf{x} \rangle = s d_k$ are
+\begin{equation}\label{eq:4}
+N_s(u_k, d_k) = \frac{1}{\sqrt{1 - s^2 d_k^2}}(s d_k, u_k) \in \mathbb{R}^{1, n}, \qquad [N_s(u_k, d_k), N_s(u_k, d_k)] = 1,
+\end{equation}
+and when the two walls intersect inside $\mathbb{K}^n$ their interior hyperbolic dihedral angle~\cite{Rat19,Vin85} is $\theta_s(d_1, d_2, c) = \arccos(-[N_s(u_1, d_1), N_s(u_2, d_2)])$, that is,
+\begin{equation}\label{eq:5}
+\theta_s(d_1, d_2, c) = \arccos\left(\frac{s^2 d_1 d_2 - c}{\sqrt{1 - s^2 d_1^2}\,\sqrt{1 - s^2 d_2^2}}\right).
+\end{equation}
+
+Writing $u = s^2$, formula~\eqref{eq:5} displays the central mechanism of hyperbolic uniform polytope tilings: as $u$ increases from $0$ (the Euclidean limit $\theta_0 = \arccos(-c)$) toward $\min(d_1^{-2}, d_2^{-2})$, two unequal inradii $d_1 < d_2$ couple to a single scale parameter $u$, and the ceiling $u < d_2^{-2}$ imposed by survival of the large-inradius facet prevents the small-inradius dihedral angle $\theta_s(d_1, d_1, c_1)$ from shrinking far enough whenever $d_2 / d_1$ is sufficiently large. Our main theorems are as follows:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \textbf{Cartan fixed point and projective duoprism rigidity (Theorems~\ref{thm:cartan} and~\ref{thm:rigid}).} Every nonempty finite multiplication-closed subset $G \subset \mathrm{O}^+(1, n)$ fixes a point $p \in \mathbb{K}^n$ and conjugates in $\mathrm{O}^+(1, n)$ into the orthogonal stabilizer $\mathrm{O}(n)$ of $0 \in \mathbb{K}^n$. Consequently, every intrinsically uniform projective-hyperbolic $(p, q)$-duoprism ($p, q \ge 3$) is $\mathrm{O}^+(1, 4)$-equivalent to $s D_{p, q}$ for some $s > 0$.
+\item \textbf{Universal positive theorems in dimensions $2$ and $3$ (Theorems~\ref{thm:dim2} and~\ref{thm:dim3}).} Every (non-hemi) convex uniform $2$-polytope tiles $\mathbb{H}^2$, and every (non-hemi) convex uniform $3$-polytope tiles $\mathbb{H}^3$ via a locally finite hyperideal Schottky--Coxeter reflection tiling, establishing Ian Agol's conjecture~\cite{Seb22} for all uniform polyhedra without case analysis.
+\item \textbf{Infinite four-dimensional duoprism obstruction and all-dimension hyperprisms (Theorems~\ref{thm:duo} and~\ref{thm:hprism}).} Setting $d_r = \cot(\pi/r)$, every uniform duoprism $D_{p, q}$ with $p \ge 7$, $q \ge 3$, and $d_p^2 \le (2\cos(2\pi/p) - 1) d_q^2$ is a non-hemi convex uniform $4$-polytope with $p q$ vertices that fails to tile $\mathbb{H}^4$ (compactly, ideally, or hyperideally, even with reflections). For every $p \ge 7$ this holds for infinitely many $q$, including the $98$-vertex duoprism $D_{7, 14}$; moreover, for every $n \ge 4$, the hyperprism $H_n(7, 14) = D_{7, 14} \times [-1, 1]^{n - 4}$ is a non-hemi convex uniform $n$-polytope that fails to tile $\mathbb{H}^n$.
+\item \textbf{Complete equal-duoprism classification (Theorem~\ref{thm:equal}).} For $p \ge 3$, the equal uniform duoprism $D_{p, p}$ admits a proper-ridge dihedrally integral scale $s > 0$ (all ridges meeting $\overline{\mathbb{K}^4}$, with $(p, p)$-angle in $\{2\pi/k : k \ge 3\}$ and $(p, q)$-angle either ideal or in $\{2\pi/m : m \ge 3\}$) if and only if $p \in \{4, 6, 8\}$, realized at $s_4 = \varphi^{-3/2}$ ($\theta = 2\pi/5$), $s_6 = 1/\sqrt{6}$ ($\theta_{6, 6} = \pi/2$, ideal square ridges), and $s_8 = \sqrt{5\sqrt{2} - 7}$ ($\theta_{8, 8} = 2\pi/3$, $\theta_{8, 8}^\perp = \pi/4$).
+\item \textbf{Grand antiprism golden dihedral resonance (Theorem~\ref{thm:grand}).} With $\varphi = (1 + \sqrt{5})/2$, $d_1 = \varphi/2$, $d_2 = \varphi^2/(2\sqrt{2})$, $c_1 = \varphi/2$, $c_2 = \sqrt{5/8}$, and $c_3 = (1 + 3\sqrt{5})/8$, the scale $s_* = \sqrt{4/\varphi^3} = 2\sqrt{\sqrt{5} - 2} \in (0, 1)$ is the unique $s \in (0, d_2^{-1})$ at which $\theta_s(d_1, d_1, c_1) \in \{2\pi/k : k \ge 3\}$; at $s = s_*$, the four dihedral angles equal $(2\pi/3, 3\pi/5, 4\pi/5, \pi/2)$ simultaneously, and $k_1(2\pi/3) + k_2(3\pi/5) + (k_3 + 1)(4\pi/5) + k_4 \pi = 2\pi$ has the unique solution $(k_1, k_2, k_3, k_4) = (0, 2, 0, 0)$ in $\mathbb{N}^4$.
+\item \textbf{Sharp dimension dichotomy and negative resolution (Theorems~\ref{thm:dich} and~\ref{thm:neg}).} For every integer $n \ge 2$, every non-hemi convex uniform $n$-polytope tiles $\mathbb{H}^n$ if and only if $n = 2$ or $n = 3$. In particular, not every non-hemi uniform polytope tiles hyperbolic space, answering~\cite{Seb22} in the negative.
+\end{itemize}
+
+\section{Lorentzian Geometry, Cartan Fixed Point, and Projective Duoprism Rigidity}\label{sec:lorentz}
+
+We begin with basic properties of $\mathrm{O}^+(1, n)$ on the future hyperboloid $\mathcal{H}^n = \{x \in \mathbb{R}^{1, n} : [x, x] = -1,\, x_0 > 0\}$ and its radial projection $\pi(x_0, \mathbf{x}) = x_0^{-1}\mathbf{x} \in \mathbb{K}^n$~\cite{Rat19}. By Cauchy--Schwarz, for any $x, y \in \mathcal{H}^n$ we have
+\begin{equation}\label{eq:6}
+[x, y] = -x_0 y_0 + \langle \mathbf{x}, \mathbf{y} \rangle \le -\sqrt{1 + \|\mathbf{x}\|^2}\sqrt{1 + \|\mathbf{y}\|^2} + \|\mathbf{x}\|\|\mathbf{y}\| \le -1,
+\end{equation}
+with equality if and only if $x = y$. If $g \in \mathrm{O}^+(1, n)$ and $x \in \mathbb{R}^{1, n}$ is future timelike ($[x, x] < 0$, $x_0 > 0$), then $[g(1, 0), g x] = [(1, 0), x] = -x_0 < 0$ while $(g(1, 0))_0 > 0$ and $[g x, g x] = [x, x] < 0$, forcing $(g x)_0 > 0$. In particular, $(g(1, \mathbf{x}))_0 > 0$ and $\kappa_g(\mathbf{x}) \in \mathbb{K}^n$ for all $\mathbf{x} \in \mathbb{K}^n$, and $\kappa_{g_1 \circ g_2}(\mathbf{x}) = \kappa_{g_1}(\kappa_{g_2}(\mathbf{x}))$. Furthermore, defining the Minkowski adjoint $g^\dagger(t, \mathbf{v}) = J g^{\mathsf{T}} J(t, \mathbf{v})$ with $J(t, \mathbf{v}) = (-t, \mathbf{v})$, one has $g^\dagger \circ g = \mathrm{id}$, hence by finite dimensionality $g \circ g^\dagger = \mathrm{id}$ and $g^{-1} = g^\dagger \in \mathrm{O}^+(1, n)$.
+
+For any $\mathbf{p} \in \mathbb{K}^n$, setting $\gamma = (1 - \|\mathbf{p}\|^2)^{-1/2} \ge 1$, the explicit Lorentz boost
+\begin{equation}\label{eq:7}
+B_{\mathbf{p}}(t, \mathbf{v}) = \left(\gamma\bigl(t - \langle \mathbf{p}, \mathbf{v} \rangle\bigr),\; \mathbf{v} + \left(\frac{\gamma - 1}{\|\mathbf{p}\|^2}\langle \mathbf{p}, \mathbf{v} \rangle - \gamma t\right)\mathbf{p}\right)
+\end{equation}
+(interpreted as $\mathrm{id}$ when $\mathbf{p} = 0$) belongs to $\mathrm{O}^+(1, n)$, has inverse $B_{-\mathbf{p}}$, and sends $(1, \mathbf{p})$ to $(\gamma^{-1}, 0)$, so $\kappa_{B_{\mathbf{p}}}(\mathbf{p}) = 0$. Finally, for any spacelike vector $N \in \mathbb{R}^{1, n}$ ($[N, N] > 0$), the Lorentzian reflection
+\begin{equation}\label{eq:8}
+R_N(x) = x - \frac{2[x, N]}{[N, N]} N
+\end{equation}
+is an involution satisfying $[R_N x, R_N y] = [x, y]$, and lies in $\mathrm{O}^+(1, n)$ whenever $|N_0| < \|\mathbf{N}\|$ (since $(R_N(1, 0))_0 = 1 + 2 N_0^2 / [N, N] > 0$).
+
+\begin{theorem}[Lorentzian Cartan Fixed Point and Orthogonalization]\label{thm:cartan}
+Let $n \ge 0$ and let $G \subset \mathrm{O}^+(1, n)$ be a nonempty finite subset closed under composition. Then there exist $\mathbf{p} \in \mathbb{K}^n$ and mutually inverse elements $h, h^{-1} \in \mathrm{O}^+(1, n)$ such that $\kappa_g(\mathbf{p}) = \mathbf{p}$ for every $g \in G$, $\kappa_h(\mathbf{p}) = 0$, and for every $g \in G$ there is a linear isometry $L_g \in \mathrm{O}(n)$ satisfying $((h \circ g \circ h^{-1})(1, \mathbf{x}))_0 = 1$ and $\kappa_{h \circ g \circ h^{-1}}(\mathbf{x}) = L_g(\mathbf{x})$ for all $\mathbf{x} \in \mathbb{R}^n$.
+\end{theorem}
+
+\begin{proof}
+Consider the orbit sum $S = \sum_{g \in G} g(1, 0) \in \mathbb{R}^{1, n}$. For each $g \in G$, $g(1, 0) \in \mathcal{H}^n$, so $S_0 = \sum_{g \in G} (g(1, 0))_0 > 0$ since $G \ne \varnothing$, and by~\eqref{eq:6},
+\[
+[S, S] = \sum_{g_1 \in G} \sum_{g_2 \in G} [g_1(1, 0), g_2(1, 0)] \le -|G|^2 < 0.
+\]
+
+Because each $g \in G$ is invertible in $\mathrm{O}^+(1, n)$ and left multiplication $g' \mapsto g \circ g'$ injects the finite set $G$ into itself, it permutes $G$; hence $g(S) = \sum_{g' \in G} (g \circ g')(1, 0) = S$ for all $g \in G$. Setting $\mathbf{p} = S_0^{-1}\mathbf{S}$, we have $\|\mathbf{p}\|^2 - 1 = S_0^{-2}[S, S] < 0$, so $\mathbf{p} \in \mathbb{K}^n$, and $g(1, \mathbf{p}) = S_0^{-1} g(S) = (1, \mathbf{p})$ gives $\kappa_g(\mathbf{p}) = \mathbf{p}$. Take $h = B_{\mathbf{p}}$ from~\eqref{eq:7} and $h^{-1} = B_{-\mathbf{p}}$. For each $g \in G$, $k = h \circ g \circ h^{-1} \in \mathrm{O}^+(1, n)$ satisfies $\kappa_k(0) = 0$, so $k(1, 0) = (t, 0)$ with $-t^2 = -1$ and $t > 0$, whence $k(1, 0) = (1, 0)$. For every $\mathbf{v} \in \mathbb{R}^n$, $-(k(0, \mathbf{v}))_0 = [k(1, 0), k(0, \mathbf{v})] = [(1, 0), (0, \mathbf{v})] = 0$, so $k(0, \mathbf{v}) = (0, L_g \mathbf{v})$ for a linear map $L_g : \mathbb{R}^n \to \mathbb{R}^n$ preserving $\langle \cdot, \cdot \rangle$ (hence surjective and belonging to $\mathrm{O}(n)$), and $k(1, \mathbf{x}) = (1, L_g \mathbf{x})$ for every $\mathbf{x} \in \mathbb{R}^n$.
+\end{proof}
+
+We apply Theorem~\ref{thm:cartan} to justify the radial duoprism family intrinsically in $\mathbb{H}^4$. For integers $p, q \ge 3$, define the standard unit-edge-scaled uniform $(p, q)$-duoprism $D_{p, q} = \{v_{p, q}(i, j) : i \in \mathbb{Z}/p\mathbb{Z},\, j \in \mathbb{Z}/q\mathbb{Z}\} \subset \mathbb{R}^4$~\cite{Cox73,Joh18} by
+\begin{equation}\label{eq:9}
+v_{p, q}(i, j) = \left(\frac{\cos(2\pi i/p)}{\sin(\pi/p)},\, \frac{\sin(2\pi i/p)}{\sin(\pi/p)},\, \frac{\cos(2\pi j/q)}{\sin(\pi/q)},\, \frac{\sin(2\pi j/q)}{\sin(\pi/q)}\right),
+\end{equation}
+so that adjacent vertices in either cyclic factor have Euclidean distance $2$, the circumradius is $R_{p, q} = \sqrt{\csc^2(\pi/p) + \csc^2(\pi/q)} = \sqrt{2 + d_p^2 + d_q^2}$ with $d_r = \cot(\pi/r)$, and the $p + q$ facet inradii are $d_p$ ($p$ facets, each a $q$-gonal prism) and $d_q$ ($q$ facets, each a $p$-gonal prism). Given a vertex array $W : (\mathbb{Z}/p\mathbb{Z}) \times (\mathbb{Z}/q\mathbb{Z}) \to \mathbb{R}^4$ embedded in projective Beltrami--Klein space via $\mathbf{w} \mapsto \mathbb{R}_{>0}(1, \mathbf{w})$ and any basepoint $z \in \mathcal{H}^4$, the normalized Lorentz edge functional
+\begin{equation}\label{eq:10}
+\mathcal{E}_z(\mathbf{w}, \mathbf{w}') = \frac{[(1, \mathbf{w}), (1, \mathbf{w}')]}{[(1, \mathbf{w}), z]\,[(1, \mathbf{w}'), z]}
+\end{equation}
+is invariant under independent positive rescalings of the rays $(1, \mathbf{w})$, $(1, \mathbf{w}')$ and under simultaneous action of $\mathrm{O}^+(1, 4)$ on $(\mathbf{w}, \mathbf{w}', z)$. When all vertices lie at constant Lorentz product $[(1, \mathbf{w}), z] = -\alpha < 0$ with constant self-product $\sigma \in \{-1, 0, +1\}$, $\mathcal{E}_z(\mathbf{w}, \mathbf{w}')$ equals $-\cosh d_{\mathbb{H}}(\mathbf{w}, \mathbf{w}')$ in the compact case ($\sigma = -1$), a negative multiple of squared horospherical chord length in the ideal case ($\sigma = 0$), and $\pm \cosh d_{\mathbb{H}}(H_{\mathbf{w}}, H_{\mathbf{w}'})$ between polar truncation hyperplanes in the hyperideal case ($\sigma = +1$).
+
+\begin{theorem}[Projective-Hyperbolic Rigidity of Uniform Duoprisms]\label{thm:rigid}
+Let $p, q \ge 3$ and let $W : (\mathbb{Z}/p\mathbb{Z}) \times (\mathbb{Z}/q\mathbb{Z}) \to \mathbb{R}^4$ be an intrinsically uniform projective-hyperbolic $(p, q)$-duoprism: there exist a nonempty finite composition-closed subgroup $G \subset \mathrm{O}^+(1, 4)$ permuting the rays of $W$, positive radii $r_1, r_2 > 0$, and vectors $e_1, e_2, e_3, e_4 \in \mathbb{R}^{1, 4}$ such that relative to any $G$-fixed point $z \in \mathcal{H}^4$, $(e_1, e_2, e_3, e_4)$ is a Minkowski-orthonormal basis of $z^\perp$, each $(1, W(i, j))$ lies on the positive ray of $z + r_1\cos(2\pi i/p) e_1 + r_1\sin(2\pi i/p) e_2 + r_2\cos(2\pi j/q) e_3 + r_2\sin(2\pi j/q) e_4$, and $\mathcal{E}_z(W(i, j), W(i + 1, j)) = \mathcal{E}_z(W(i, j), W(i, j + 1))$ for all $i, j$. Then there exist $h \in \mathrm{O}^+(1, 4)$ and $s > 0$ such that $(h(1, W(i, j)))_0 > 0$ and $\kappa_h(W(i, j)) = s\,v_{p, q}(i, j)$ for all $(i, j) \in (\mathbb{Z}/p\mathbb{Z}) \times (\mathbb{Z}/q\mathbb{Z})$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:cartan}, $G$ fixes a point $\mathbf{p} \in \mathbb{K}^4$, so $z = (1 - \|\mathbf{p}\|^2)^{-1/2}(1, \mathbf{p}) \in \mathcal{H}^4$ satisfies $g z = z$ for all $g \in G$, and the boost $h_0 = B_{\mathbf{p}} \in \mathrm{O}^+(1, 4)$ carries $z$ to $(1, 0)$ and $(e_1, e_2, e_3, e_4)$ to $(0, u_1), (0, u_2), (0, u_3), (0, u_4)$ where $(u_1, u_2, u_3, u_4)$ is an orthonormal basis of $\mathbb{R}^4$. Evaluating~\eqref{eq:10} on $X(i, j) = z + r_1(\cos\alpha_i e_1 + \sin\alpha_i e_2) + r_2(\cos\beta_j e_3 + \sin\beta_j e_4)$ ($\alpha_i = 2\pi i/p$, $\beta_j = 2\pi j/q$) using $[X(i, j), z] = -1$ and $1 - \cos(2\theta) = 2\sin^2\theta$ yields
+\[
+\mathcal{E}_z\bigl(W(0, 0), W(1, 0)\bigr) - \mathcal{E}_z\bigl(W(0, 0), W(0, 1)\bigr) = 2 r_2^2 \sin^2(\pi/q) - 2 r_1^2 \sin^2(\pi/p).
+\]
+
+Equality of the projective edge invariants forces $r_1 \sin(\pi/p) = r_2 \sin(\pi/q) = s > 0$, so $r_1 = s\csc(\pi/p)$ and $r_2 = s\csc(\pi/q)$. Composing $h_0$ with the orthogonal transformation $\mathrm{id}_{\mathbb{R}} \oplus L \in \mathrm{O}^+(1, 4)$ sending $u_k$ to the $k$-th standard basis vector of $\mathbb{R}^4$ yields $h \in \mathrm{O}^+(1, 4)$ with $h(1, W(i, j)) = t_{i, j}(1, s\,v_{p, q}(i, j))$ ($t_{i, j} > 0$), hence $(h(1, W(i, j)))_0 = t_{i, j} > 0$ and $\kappa_h(W(i, j)) = s\,v_{p, q}(i, j)$.
+\end{proof}
+
+\section{Universal Hyperideal Tilings in Dimensions 2 and 3}\label{sec:pos}
+
+\subsection{Free Coxeter reflection ping-pong lemma}\label{subsec:pingpong}
+
+To prove the universal positive theorems in dimensions $n = 2$ and $n = 3$, we first construct a locally finite monohedral facet-to-facet tiling of $\mathbb{H}^n$ from any centered polytope $(V, c)$ and scale $s > 0$ whose facet walls meet $\mathbb{K}^n$ and are pairwise ultraparallel (disjoint on the closed unit ball $\overline{\mathbb{K}^n}$).
+
+\begin{lemma}[Hyperideal Schottky--Coxeter Ping-Pong Tiling]\label{lem:pingpong}
+Let $V \subset \mathbb{R}^n$ be a finite set with circumcenter $c$, let $s > 0$, and suppose $\mathcal{S}(V, c) = \{(u_k, d_k) : k \in \{1, \ldots, m\}\}$ with $m \ge 1$, $\|u_k\| = 1$, and $0 < a_k < 1$ where $a_k = s d_k$. If no point $\mathbf{x} \in \overline{\mathbb{K}^n}$ satisfies both $\langle u_k, \mathbf{x} \rangle \ge a_k$ and $\langle u_\ell, \mathbf{x} \rangle \ge a_\ell$ for $k \ne \ell$, then $V$ tiles $\mathbb{H}^n$.
+\end{lemma}
+
+\begin{proof}
+Set $T = T(V, c, s)$, $T^\circ = T^\circ(V, c, s)$, and $H_k^+ = \{\mathbf{x} \in \mathbb{K}^n : \langle u_k, \mathbf{x} \rangle > a_k\}$. Since $0 < a_k < 1$, the point $a_k u_k$ lies in $\mathbb{K}^n$ with $\langle u_k, a_k u_k \rangle = a_k$, so ultraparallelism forces $\langle u_\ell, a_k u_k \rangle < a_\ell$ for all $\ell \ne k$; thus $a_k u_k \in \Phi_{u_k, d_k}(V, c, s) \ne \varnothing$, and $H_k^+ \cap H_\ell^+ = \varnothing$ for $k \ne \ell$. By compactness of the half-disk $\{\mathbf{x} \in \overline{\mathbb{K}^n} : \langle u_\ell, \mathbf{x} \rangle \ge a_\ell\}$ and finiteness of $\{1, \ldots, m\}$, there exists a uniform margin $\varepsilon > 0$ such that
+\begin{equation}\label{eq:11}
+\langle u_\ell, \mathbf{x} \rangle \ge a_\ell \implies a_k - \langle u_k, \mathbf{x} \rangle \ge \varepsilon \qquad (k \ne \ell,\; \mathbf{x} \in \overline{\mathbb{K}^n}).
+\end{equation}
+
+For each $k \in \{1, \ldots, m\}$, let $\rho_k = R_{N_k} \in \mathrm{O}^+(1, n)$ be the Lorentzian reflection~\eqref{eq:8} across the spacelike normal $N_k = (a_k, u_k)$ ($[N_k, N_k] = 1 - a_k^2 > 0$). Direct computation gives, for all $\mathbf{x} \in \mathbb{K}^n$,
+\begin{equation}\label{eq:12}
+(\rho_k(1, \mathbf{x}))_0 = 1 + \frac{2 a_k (\langle u_k, \mathbf{x} \rangle - a_k)}{1 - a_k^2}, \qquad
+\langle u_k, \kappa_{\rho_k}(\mathbf{x}) \rangle - a_k = \frac{-(1 - a_k^2)(\langle u_k, \mathbf{x} \rangle - a_k)}{1 - a_k^2 + 2 a_k (\langle u_k, \mathbf{x} \rangle - a_k)}.
+\end{equation}
+
+Hence $\kappa_{\rho_k}$ is an involution fixing the wall $\{\langle u_k, \mathbf{x} \rangle = a_k\}$ pointwise (and preserving $\Phi_{u_k, d_k}(V, c, s)$), exchanging $\{\langle u_k, \mathbf{x} \rangle < a_k\}$ with $H_k^+$, and therefore performing the standard Schottky ping-pong $\kappa_{\rho_k}(T^\circ) \subset H_k^+$ and $\kappa_{\rho_k}(H_\ell^+) \subset H_k^+$ for every $\ell \ne k$. Moreover, writing $f(\mathbf{x}) = (1 - \|\mathbf{x}\|^2)^{-1/2} = [(1, 0), \widehat{\mathbf{x}}]_{\mathrm{abs}}$ for the Lorentz height of $\widehat{\mathbf{x}} = f(\mathbf{x})(1, \mathbf{x}) \in \mathcal{H}^n$,~\eqref{eq:11} and~\eqref{eq:12} imply a uniform multiplicative factor $\lambda = 1 + 2 a_{\min} \varepsilon / (1 - a_{\min}^2) > 1$ (with $a_{\min} = \min_k a_k > 0$) such that
+\begin{equation}\label{eq:13}
+f\bigl(\kappa_{\rho_k}(\mathbf{x})\bigr) = (\rho_k(1, \mathbf{x}))_0\,f(\mathbf{x}) \ge \lambda\,f(\mathbf{x}) \qquad \text{whenever } \mathbf{x} \in \mathbb{K}^n \text{ and } \langle u_k, \mathbf{x} \rangle - a_k \ge \varepsilon,
+\end{equation}
+in particular whenever $\mathbf{x} \in \overline{H_\ell^+} \cap \mathbb{K}^n$ for any $\ell \ne k$, and $f(\kappa_{\rho_k}(\mathbf{x})) > f(\mathbf{x})$ for every $\mathbf{x} \in H_k^+$.
+
+Index the tiles by the set $I$ of reduced words $w = (k_1, \ldots, k_r)$ over $\{1, \ldots, m\}$ ($k_t \ne k_{t + 1}$ for all $1 \le t < r$), with group element $g_w = \rho_{k_1} \circ \ldots \circ \rho_{k_r} \in \mathrm{O}^+(1, n)$ ($g_\varnothing = \mathrm{id}$). By induction on $r \ge 1$ and~\eqref{eq:11}--\eqref{eq:13}, every $\mathbf{y} \in T$ satisfies $\kappa_{g_w}(\mathbf{y}) \in \overline{H_{k_1}^+} \cap \mathbb{K}^n$ and $f(\kappa_{g_w}(\mathbf{y})) \ge \lambda^{r - 1}$, while every $\mathbf{y} \in T^\circ$ satisfies $\kappa_{g_w}(\mathbf{y}) \in H_{k_1}^+$.
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Disjoint open interiors:} if $w \ne w'$ and $\kappa_{g_w}(T^\circ) \cap \kappa_{g_{w'}}(T^\circ) \ne \varnothing$, stripping the maximal common prefix reduces either to $T^\circ \cap H_{k_1}^+ \ne \varnothing$ or to $H_{k_1}^+ \cap H_{k_1'}^+ \ne \varnothing$ ($k_1 \ne k_1'$), both impossible.
+\item \emph{Exact facet-to-facet gluing:} for any reduced word $w$ and wall $k$, toggling $k$ at the right end of $w$ (deleting $k_r$ if $k_r = k$, appending $k$ otherwise) produces a distinct reduced word $w' \ne w$ with $g_{w'} = g_w \circ \rho_k$, and $\kappa_{\rho_k}(\Phi_{u_k, d_k}) = \Phi_{u_k, d_k}$ gives $\kappa_{g_w}(\Phi_{u_k, d_k}) = \kappa_{g_{w'}}(\Phi_{u_k, d_k})$.
+\item \emph{Covering:} given $\mathbf{x} \in \mathbb{K}^n$, if $\mathbf{x} \in T$ then $\mathbf{x} \in \kappa_{g_\varnothing}(T)$; otherwise $\mathbf{x} \in H_{k_1}^+$ for a unique $k_1$, so $\mathbf{x}_1 = \kappa_{\rho_{k_1}}(\mathbf{x})$ has $f(\mathbf{x}_1) < f(\mathbf{x})$ and $\langle u_{k_1}, \mathbf{x}_1 \rangle < a_{k_1}$. Repeating while $\mathbf{x}_t \notin T$ yields $k_{t + 1} \ne k_t$ and a reduced word $w_t = (k_1, \ldots, k_t)$ with $\mathbf{x} = \kappa_{g_{w_t}}(\mathbf{x}_t)$ and $f(\mathbf{x}) \ge \lambda^{t - 1} f(\mathbf{x}_t) \ge \lambda^{t - 1}$, which must terminate in finitely many steps since $\lambda > 1$.
+\item \emph{Local finiteness:} for $\mathbf{x} \in \mathbb{K}^n$, choose $\rho \in (\|\mathbf{x}\|, 1)$ and let $U = B(0, \rho)$. Every $\mathbf{z} \in U \cap \kappa_{g_w}(T)$ satisfies $\lambda^{|w| - 1} \le f(\mathbf{z}) < (1 - \rho^2)^{-1/2}$, bounding the word length $|w| \le N$, and there are only finitely many reduced words over $\{1, \ldots, m\}$ of length at most $N$.
+\end{itemize}
+\end{proof}
+
+\subsection{Universal positive theorems for uniform polygons and uniform polyhedra}\label{subsec:dim23}
+
+Let $V \subset \mathbb{R}^n$ ($n \ge 2$) be a convex uniform $n$-polytope. Writing $c = |V|^{-1} \sum_{v \in V} v$, every Euclidean symmetry $e$ of $V$ fixes $c$, so vertex-transitivity forces $\|v - c\| = R$ to be constant across all $v \in V$, with $R > 0$ because $\dim \mathrm{aff}(V) = n \ge 2$. Since $\sum_{v \in V} \langle u, v - c \rangle = 0$ for every unit vector $u$, every centered facet support $(u, d) \in \mathcal{S}(V, c)$ satisfies $0 < d < R$ (if $d \le 0$ then all vertices lie in $F_{u, d}$, contradicting $\dim \mathrm{aff}(F_{u, d}) = n - 1 < n$; if $d = R$ then Cauchy--Schwarz forces $|F_{u, d}| \le 1$, contradicting $n - 1 \ge 1$). Moreover, $\mathcal{S}(V, c)$ is finite (each $(u, d)$ is uniquely determined by the nonempty subset $F_{u, d} \subseteq V$ of codimension $1$ and $d > 0$) and nonempty (constructed inductively by tilting a supporting vector until the contact set gains affine dimension $n - 1$).
+
+\begin{theorem}[Every Non-Hemi Convex Uniform Polygon Tiles $\mathbb{H}^2$]\label{thm:dim2}
+For every finite set $V \subset \mathbb{R}^2$ that is a convex uniform $2$-polytope (and not a hemipolytope), $V$ tiles $\mathbb{H}^2$.
+\end{theorem}
+
+\begin{proof}
+Let $c$ and $R > 0$ be the circumcenter and circumradius of $V$, and let $a > 0$ be the common edge length of all $1$-facets of $V$. For any $(u, d) \in \mathcal{S}(V, c)$, every point $v \in F_{u, d}$ satisfies $\|v - (c + d u)\|^2 = R^2 - d^2 > 0$ and lies on the line $c + d u + \mathbb{R} u^\perp$ (where $u^\perp = (-u_1, u_0)$), so $F_{u, d} = \{c + d u \pm (a/2) u^\perp\}$ and $d = h = \sqrt{R^2 - a^2/4} \in (0, R)$ is uniform across all edges. By edge tilting from each vertex $v \in V$ in both orthogonal directions $\pm (v - c)^\perp$, every pair of distinct vertices has $\|v - w\| \ge a$, and for three vertices $v, q_1, q_2$ with $\|v - q_1\| = \|v - q_2\| = a$ and $\|q_1 - q_2\| \ge a$, the identity $\|v - q_1\|^2 + \|v - q_2\|^2 + \|q_1 - q_2\|^2 + \|(v - c) + (q_1 - c) + (q_2 - c)\|^2 = 9 R^2$ gives $a^2 \le 3 R^2$, hence $h \ge R/2$. Choose $s = (h + R)/(2 h R)$, so that $s h = (h + R)/(2 R) \in (0, 1)$ and $s R = (h + R)/(2 h) > 1$. For distinct $(u_1, h), (u_2, h) \in \mathcal{S}(V, c)$, the disjointness or endpoint-only intersection of their chords on $S(c, R)$ forces $\langle u_1, u_2 \rangle \le 1 - a^2/(2 R^2) = 2(h/R)^2 - 1$; therefore, for any $\mathbf{x} \in \overline{\mathbb{K}^2}$ with $\langle u_1, \mathbf{x} \rangle \ge s h$ and $\langle u_2, \mathbf{x} \rangle \ge s h$,
+\[
+4(s h)^2 \le \langle u_1 + u_2, \mathbf{x} \rangle^2 \le \|u_1 + u_2\|^2 = 2\bigl(1 + \langle u_1, u_2 \rangle\bigr) \le \frac{4 h^2}{R^2},
+\]
+contradicting $s h = (h + R)/(2 R) > h/R$. Lemma~\ref{lem:pingpong} concludes the proof (and for any unit vector $\nu \in S^1$, maximizing and tilting $\langle \nu, \cdot - c \rangle$ also produces a supporting edge $(u, h)$ with $R\langle u, \nu \rangle \ge h$, a property used directly in the three-dimensional proof below).
+\end{proof}
+
+\begin{theorem}[Every Non-Hemi Convex Uniform Polyhedron Tiles $\mathbb{H}^3$]\label{thm:dim3}
+For every finite set $V \subset \mathbb{R}^3$ that is a convex uniform $3$-polytope (and not a hemipolytope), $V$ tiles $\mathbb{H}^3$.
+\end{theorem}
+
+\begin{proof}
+Let $c \in \mathbb{R}^3$ and $R > 0$ be the circumcenter and circumradius of $V$, and let
+\begin{equation}\label{eq:14}
+e = \min\{\|v - w\| : v, w \in V,\; v \ne w\} > 0.
+\end{equation}
+
+Each facet support $(u, d) \in \mathcal{S}(V, c)$ satisfies $0 < d < R$ and embeds an isometric copy of a convex uniform $2$-polytope $F_{u, d}$ of circumcenter $c + d u$, circumradius $r_{u, d} = \sqrt{R^2 - d^2}$, and some positive regular-polygon side length $a_{u, d} \ge e$ with $a_{u, d}^2 \le 3 r_{u, d}^2$.
+
+\emph{Step 1: Classification-free proof that $a_{u, d} = e$ for every facet.} Fix $(u_0, d_0) \in \mathcal{S}(V, c)$ with side length $a = a_{u_0, d_0} \ge e$, choose $v \in F_{u_0, d_0}$, and by vertex-transitivity choose $w_m \in V \setminus \{v\}$ with $\|v - w_m\| = e$. Whenever a facet $(u, d)$ contains an edge $\{v, q\}$ with $\|v - q\| = a$ and satisfies $\|z - v\| \ge a$ for all $z \in F_{u, d} \setminus \{v\}$, tilting $u$ around the edge line $v + \mathbb{R}(q - v)$ in the unit direction $w \perp \{u, q - v\}$ parallel to $\frac{1}{2}(v + q) - (c + d u)$ (along which every $z \in F_{u, d} \setminus \{v, q\}$ satisfies $\langle w, z - v \rangle < 0$ by the parallelogram law and $\|z - v\|, \|z - q\| \ge a$) yields a second facet $(u', d') \ne (u, d)$ sharing $\{v, q\}$ as a $1$-facet, hence also having regular-polygon side length $a_{u', d'} = \|v - q\| = a$. Now apply the spherical inversion centered at $v$,
+\begin{equation}\label{eq:15}
+\iota(p) = \frac{2}{\|p - v\|^2}(p - v) \qquad (p \in V \setminus \{v\}).
+\end{equation}
+
+Because $\|p - c\|^2 = R^2 = \|v - c\|^2$, every $\iota(p)$ lies on the affine plane $\langle \iota(p), v - c \rangle = -1$, has norm $\|\iota(p)\| = 2/\|p - v\|$, and satisfies $\langle u, \iota(p) \rangle \le 0$ for every facet $(u, d)$ incident to $v$, with equality if and only if $p \in F_{u, d}$. Among all $a$-edges $\{v, q\}$ belonging to $a$-facets incident to $v$, choose $q_*$ maximizing $\langle \iota(w_m), \iota(q_*) \rangle$, let $(u_1, d_1)$ and $(u_2, d_2)$ be the two distinct $a$-facets sharing $\{v, q_*\}$, and let $q_1 \in F_{u_1, d_1}$, $q_2 \in F_{u_2, d_2}$ be the other $a$-neighbors of $v$. In the inversion plane, $p_1 - p_*$ and $p_2 - p_*$ ($p_i = \iota(q_i)$, $p_* = \iota(q_*)$) are linearly independent and lie strictly on opposite sides of the supporting lines $\langle u_2, \cdot \rangle = 0$ and $\langle u_1, \cdot \rangle = 0$, while $p_m = \iota(w_m)$ lies in the closed cone $\{\langle u_1, y \rangle \le 0,\, \langle u_2, y \rangle \le 0\}$; thus $p_m - p_* = \lambda_1(p_1 - p_*) + \lambda_2(p_2 - p_*)$ with $\lambda_1, \lambda_2 \ge 0$. Maximality of $p_*$ gives $\langle p_m, p_i - p_* \rangle \le 0$ ($i = 1, 2$), whence $\langle p_m, p_m - p_* \rangle \le 0$, so $\|p_m\|^2 \le \langle p_m, p_* \rangle \le \|p_m\|\|p_*\|$, yielding $2/e \le 2/a$ and $a = e$.
+
+\emph{Step 2: Exact hyperideal facet-separation window.} Choose any scale $s$ in the open hyperideal window
+\begin{equation}\label{eq:16}
+\frac{1}{\sqrt{R^2 - e^2/4}} < s < \frac{1}{\sqrt{R^2 - e^2/3}},
+\end{equation}
+explicitly $s = \frac{1}{2}\bigl((R^2 - e^2/4)^{-1/2} + (R^2 - e^2/3)^{-1/2}\bigr) > 1/R$. Since $a_{u, d} = e$ implies $e^2 \le 3 r_{u, d}^2 = 3(R^2 - d^2)$ for every $(u, d) \in \mathcal{S}(V, c)$, we have $d^2 \le R^2 - e^2/3 < s^{-2}$ and hence $0 < s d < 1$ on every facet. We claim that for distinct $(u_1, d_1), (u_2, d_2) \in \mathcal{S}(V, c)$, no $\mathbf{x} \in \overline{\mathbb{K}^3}$ satisfies $\langle u_1, \mathbf{x} \rangle \ge s d_1$ and $\langle u_2, \mathbf{x} \rangle \ge s d_2$. Suppose toward a contradiction that such an $\mathbf{x}$ exists, and set $\mathbf{y} = s^{-1}\mathbf{x}$, so $\|\mathbf{y}\|^2 \le s^{-2} < R^2 - e^2/4$, $\langle u_1, \mathbf{y} \rangle \ge d_1$, and $\langle u_2, \mathbf{y} \rangle \ge d_2$. If $u_2 = -u_1$, then $0 < d_1 + d_2 \le 0$; if $u_2 = u_1$, then the mutual support inequalities on $F_{u_1, d_1}$ and $F_{u_2, d_2}$ force $d_1 = d_2$, contradicting $(u_1, d_1) \ne (u_2, d_2)$. Thus $u_1$ and $u_2$ are linearly independent and $\langle u_1, u_2 \rangle = \tau \in (-1, 1)$. Solving the $2 \times 2$ Gram system yields the minimum-norm point of the intersection line $L = \{\mathbf{z} : \langle u_1, \mathbf{z} \rangle = d_1,\, \langle u_2, \mathbf{z} \rangle = d_2\}$,
+\begin{equation}\label{eq:17}
+\mathbf{z}_0 = \frac{(d_1 - \tau d_2) u_1 + (d_2 - \tau d_1) u_2}{1 - \tau^2}, \qquad \|\mathbf{z}_0\|^2 = d_1^2 + \frac{(d_2 - \tau d_1)^2}{1 - \tau^2}.
+\end{equation}
+
+If $d_2 \ge \tau d_1$, then $\langle u_2 - \tau u_1, \mathbf{y} \rangle \ge d_2 - \tau d_1 \ge 0$ and Cauchy--Schwarz on the orthogonal decomposition $\mathbf{y} = \langle u_1, \mathbf{y} \rangle u_1 + \mathbf{y}_\perp$ gives $\|\mathbf{z}_0\|^2 \le \|\mathbf{y}\|^2 < R^2 - e^2/4$; symmetrically, if $d_1 \ge \tau d_2$, exchanging the indices gives the same bound $\|\mathbf{z}_0\|^2 < R^2 - e^2/4$ (and one of $d_2 \ge \tau d_1$, $d_1 \ge \tau d_2$ always holds since $d_1, d_2 > 0$ and $\tau < 1$). Writing $\mathbf{z}_0 = d_1 u_1 + \rho \nu$ with $\nu \perp u_1$, $\|\nu\| = 1$, and $0 \le \rho = \sqrt{\|\mathbf{z}_0\|^2 - d_1^2} < \sqrt{r_{u_1, d_1}^2 - e^2/4} = h_1$ (where $h_1$ is the edge inradius of the regular polygon $F_{u_1, d_1}$), the circle-covering property from Theorem~\ref{thm:dim2} produces an edge $\{p, q\} \subset F_{u_1, d_1}$ of the form $p, q = c + d_1 u_1 + h_1 u' \pm (e/2)(u')^\perp$ ($\|u'\| = 1$, $u' \perp u_1$) satisfying $r_{u_1, d_1}\langle u', \nu \rangle \ge h_1$. Let $g = u_2 - \tau u_1 \ne 0$, and note that $\langle g, \nu \rangle = (d_2 - \tau d_1)/\rho \ge 0$ (when $\rho = 0$, $d_2 = \tau d_1$ and choosing $u'$ with $\langle g, u' \rangle \ge 0$ gives the same inequality directly). Since $p, q \in V$, the two support bounds $\langle u_2, p - c \rangle \le d_2$ and $\langle u_2, q - c \rangle \le d_2$ combine to give
+\[
+h_1\langle g, u' \rangle + \frac{e}{2}\bigl|\langle g, (u')^\perp \rangle\bigr| \le d_2 - \tau d_1 = \rho\langle g, \nu \rangle.
+\]
+
+Expanding $\nu = \alpha u' + \beta (u')^\perp$ with $\alpha = \langle u', \nu \rangle \in [h_1/r_{u_1, d_1}, 1]$ and $|\beta| = \sqrt{1 - \alpha^2} \le e/(2 r_{u_1, d_1})$, and using $\rho < h_1 < r_{u_1, d_1}$, we have both $\rho\alpha < h_1$ and $\rho|\beta| < e/2$. Because $\langle g, \nu \rangle \ge 0$ prevents $\langle g, u' \rangle < 0$ when $\langle g, (u')^\perp \rangle = 0$ and gives $(h_1 - \rho\alpha)\langle g, u' \rangle + (e/2 - \rho|\beta|)|\langle g, (u')^\perp \rangle| > 0$ in all cases (using $h_1/r_{u_1, d_1}$ and $e/(2 r_{u_1, d_1})$ to dominate a negative $\langle g, u' \rangle$ via $\alpha\langle g, u' \rangle + \beta\langle g, (u')^\perp \rangle \ge 0$), this contradicts the preceding display. Applying Lemma~\ref{lem:pingpong} completes the proof.
+\end{proof}
+
+\emph{Remark.} The open interval~\eqref{eq:16} admits a direct geometric interpretation: every edge midpoint of $V$ has distance $\sqrt{R^2 - e^2/4}$ from $c$, while every regular-polygon facet center has distance $d \le \sqrt{R^2 - e^2/3}$ (with equality precisely for triangular faces, since a triangle of side $e$ has circumradius $e/\sqrt{3}$). Thus any $s$ in~\eqref{eq:16} simultaneously pushes every edge of $V$ strictly outside $\overline{\mathbb{K}^3}$---eliminating all ridge intersections---while keeping every facet plane strictly inside $\mathbb{K}^3$.
+
+\section{Ridge Angle-Sum Obstruction, Duoprisms, and All-Dimension Hyperprisms}\label{sec:obs}
+
+\subsection{Intrinsic Lorentzian ridge cycles and facet-wall bijection}\label{subsec:ridge}
+
+To prove unconditional non-tilability in dimensions $n \ge 4$ across arbitrary compact, ideal, and hyperideal scales and arbitrary congruence families $(g_i)_{i \in I} \subset \mathrm{O}^+(1, n)$, we develop a local ridge angle-sum and intrinsic wall-spectrum calculus on any finite centered facet system $F : \{1, \ldots, m\} \to \mathbb{R}^n \times \mathbb{R}$ ($F(a) = (u_a, d_a)$, $\|u_a\| = 1$, $0 < s d_a < 1$, injective, parametrizing $\mathcal{S}(V, c)$) that is \emph{ridge-simple} in the sense that whenever three distinct walls $a, b, \ell$ share a point of $\mathbb{K}^n$, the Lorentz normal $(s d_\ell, u_\ell)$ is not a linear combination of $(s d_a, u_a)$ and $(s d_b, u_b)$.
+
+Call an ordered pair $(a, b)$ ($b \ne a$) a \emph{strict wall} of $a$ at scale $s$, written $a \bowtie_s b$, if there exists a \emph{generic ridge point} $\mathbf{x} \in \mathbb{K}^n$ such that $\langle u_a, \mathbf{x} \rangle = s d_a$, $\langle u_b, \mathbf{x} \rangle = s d_b$, and $\langle u_\ell, \mathbf{x} \rangle < s d_\ell$ for all $\ell \notin \{a, b\}$. Writing $N_a = N_s(u_a, d_a)$ from~\eqref{eq:4} and $c_{a b} = [N_a, N_b]$, existence of a point in $\mathbb{K}^n$ on both walls guarantees $|c_{a b}| < 1$ (since $N_a, N_b \in (1, \mathbf{x})^\perp$ are non-collinear unit vectors in a positive-definite subspace of $\mathbb{R}^{1, n}$), so the \emph{relative wall normal}
+\begin{equation}\label{eq:18}
+W_s(a, b) = \frac{N_b - c_{a b} N_a}{\sqrt{1 - c_{a b}^2}} \in N_a^\perp, \qquad [W_s(a, b), W_s(a, b)] = 1,
+\end{equation}
+is well-defined and determines the $(n - 2)$-dimensional ridge $\Phi_a \cap \Phi_b$ inside $\Phi_a$ as the unique outward unit normal to the half-space $\{[W_s(a, b), (1, \mathbf{x})] \le 0\}$. Moreover, for any two strict walls $b_1, b_2$ of $a$,
+\begin{equation}\label{eq:19}
+\bigl[W_s(a, b_1), W_s(a, b_2)\bigr] = \frac{c_{a b_1 b_2}^{\mathrm{num}}}{\sqrt{1 - c_{a b_1}^2}\sqrt{1 - c_{a b_2}^2}}, \qquad c_{a b_1 b_2}^{\mathrm{num}} = [N_{b_1}, N_{b_2}] - c_{a b_1} c_{a b_2}.
+\end{equation}
+
+\begin{lemma}[Intrinsic Facet-Wall Bijection and Ridge Cycle Angle Sum]\label{lem:ridge}
+Let $F : \{1, \ldots, m\} \to \mathbb{R}^n \times \mathbb{R}$ be a ridge-simple facet system for $(V, c)$ at scale $s > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item If $h \in \mathrm{O}^+(1, n)$ satisfies $\kappa_h(\Phi_a) = \Phi_{a'}$, then $h(N_a) = \pm N_{a'}$, and $h$ induces a bijection $e : \{b : a \bowtie_s b\} \to \{b' : a' \bowtie_s b'\}$ such that $h(W_s(a, b)) = W_s(a', e(b))$ and $\kappa_h(\Phi_a \cap \Phi_b) = \Phi_{a'} \cap \Phi_{e(b)}$ for every $b$ with $a \bowtie_s b$. In particular, $|\{b : a \bowtie_s b\}| = |\{b' : a' \bowtie_s b'\}|$ and the multisets of pairwise relative wall inner products~\eqref{eq:19} coincide.
+\item In any monohedral facet-to-facet tiling $(g_i)_{i \in I}$ of $\mathbb{H}^n$ by $(V, c, s)$ (local finiteness needed only through finiteness of tiles meeting a small ball, in fact forced directly by positive dihedral angles summing to at most $2\pi$), for every tile $i_0 \in I$ and every strict wall $a_0 \bowtie_s b_0$ with facet partner $(i_1, a_1)$ across $a_0$, there exist an integer $K \ge 2$ (hence $K + 1 \ge 3$ tiles around the ridge), strict walls $a_r \bowtie_s b_r$ ($0 \le r \le K$), and isometries $h_r \in \mathrm{O}^+(1, n)$ ($0 \le r < K$) plus $h_K \in \mathrm{O}^+(1, n)$ such that:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.0em]
+\item for $r = 0$, $\kappa_{h_0}(\Phi_{a_0}) = \Phi_{a_1}$ and $h_0(W_s(a_0, b_0)) = W_s(a_1, b_1)$;
+\item for $1 \le r < K$, $\kappa_{h_r}(\Phi_{b_r}) = \Phi_{a_{r + 1}}$ and $h_r(W_s(b_r, a_r)) = W_s(a_{r + 1}, b_{r + 1})$; for $r = K$, $\kappa_{h_K}(\Phi_{b_K}) = \Phi_{b_0}$;
+\item the interior dihedral angles around the ridge sum exactly to a full turn:
+\begin{equation}\label{eq:20}
+\sum_{r = 0}^{K} \theta_s\bigl(d_{a_r}, d_{b_r}, \langle u_{a_r}, u_{b_r} \rangle\bigr) = 2\pi.
+\end{equation}
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Near a strict interior point of $\Phi_a$, $\Phi_a$ spans the hyperplane $N_a^\perp$, so $h(N_a)$ is a unit normal to $N_{a'}^\perp$ orthogonal to the same interior point, giving $h(N_a) = \pm N_{a'}$. For any $b$ with $a \bowtie_s b$ and generic ridge point $\mathbf{x} \in \Phi_a \cap \Phi_b$, $\mathbf{x}' = \kappa_h(\mathbf{x})$ lies on the topological boundary of $\Phi_{a'}$ relative to $\{\langle u_{a'}, \mathbf{z} \rangle = s d_{a'}\}$, so some wall $b' \ne a'$ is active at $\mathbf{x}'$; perturbing within a tiny disk separates single-wall boundary points from codimension-$2$ corners, and ridge-simplicity implies that $W_s(a', b')$ is unique and equals $h(W_s(a, b))$. Doing the same for $h^{-1}$ gives the bijection $e$.
+
+(2) Choose a generic ridge point $\mathbf{p}_0 \in \kappa_{g_{i_0}}(\Phi_{a_0} \cap \Phi_{b_0})$, boost $\mathbf{p}_0$ to $0 \in \mathbb{K}^n$, and project onto the orthogonal two-dimensional Euclidean plane $\Pi = \mathrm{span}\{g_{i_0}(N_{a_0}), g_{i_0}(N_{b_0})\} \subset (1, 0)^\perp \cong \mathbb{R}^n$. Each tile $i$ containing $\mathbf{p}_0$ on a strict ridge $(a_r, b_r)$ cuts out a strictly convex circular sector of angular width $\theta_r = \theta_s(d_{a_r}, d_{b_r}, \langle u_{a_r}, u_{b_r} \rangle) \in (0, \pi)$ in a small circle around $0$ in $\Pi$. Facet-to-facet gluing across the exiting ray matches $g_{i_r}(N_{b_r}) = -g_{i_{r + 1}}(N_{a_{r + 1}})$ (with $h_r = g_{i_{r + 1}}^{-1} \circ g_{i_r} \in \mathrm{O}^+(1, n)$) and advances monotonically around the circle without sector overlap by disjointness of open tile interiors. Since each $\theta_r$ belongs to the finite set of positive strict-wall angles of $F$, the cumulative angle reaches $2\pi$ in finitely many steps $K + 1$, with $K \ge 2$ because $\theta_r < \pi$, closing cleanly against the initial ray $g_{i_0}(N_{b_0})$ and proving~\eqref{eq:20}.
+\end{proof}
+
+\subsection{Infinite four-dimensional duoprism family and iterated hyperprisms}\label{subsec:duoprism}
+
+For $m \ge 0$ and $p, q \ge 3$, define the iterated unit hyperprism $H_{4 + m}(p, q) = D_{p, q} \times [-1, 1]^m \subset \mathbb{R}^{4 + m}$, whose $p q 2^m$ vertices append all sign tuples $(\pm 1, \ldots, \pm 1) \in \{-1, 1\}^m$ to the vertices~\eqref{eq:9} of $D_{p, q}$ (so $H_4(p, q) = D_{p, q}$). Because the Cartesian product of a convex uniform $k$-polytope of edge length $2$ with $[-1, 1]$ is a convex uniform $(k + 1)$-polytope of edge length $2$ (with vertical facets $F \times [-1, 1]$ and horizontal cap facets $V \times \{\pm 1\}$), an induction on $m$ shows that $H_{4 + m}(p, q)$ is a convex uniform $(4 + m)$-polytope centered at $0$ (and not a hemipolytope), with exactly $p + q + 2 m$ centered facet supports divided into three families:
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Type A ($p$ facets):} $u_{A_i} = (\nu_{p, i}, 0, 0)$ with inradius $d_p = \cot(\pi/p)$ ($i \in \mathbb{Z}/p\mathbb{Z}$), where $\nu_{r, i} = (\cos((2 i + 1)\pi/r), \sin((2 i + 1)\pi/r))$ are the outward edge normals of the regular $r$-gon of edge length $2$;
+\item \emph{Type B ($q$ facets):} $u_{B_\ell} = (0, \nu_{q, \ell}, 0)$ with inradius $d_q = \cot(\pi/q)$ ($\ell \in \mathbb{Z}/q\mathbb{Z}$);
+\item \emph{Type C ($2 m$ facets, present when $m \ge 1$):} $u_{C_{j, \pm}} = \pm e_{4 + j}$ with inradius $1$ ($1 \le j \le m$).
+\end{itemize}
+
+Write $u = s^2 > 0$, $c_p = \cos(2\pi/p)$, and $c_q = \cos(2\pi/q)$. Survival of the Type B facets forces $u d_q^2 < 1$. Whenever $p \ge 7$, $q \ge 3$, and $d_p^2 \le (2 c_p - 1) d_q^2$, we have $c_p > \cos(\pi/3) = 1/2$, $2 c_p - 1 \in (0, 1)$, $1 < d_p < d_q$ (hence $p < q$), and
+\begin{equation}\label{eq:21}
+u d_p^2 < 2 c_p - 1, \qquad u(1 + d_p^2) < 1, \qquad 2 u < 1,
+\end{equation}
+where the middle inequality follows from $(1 + d_p^2)(1 + c_p) = 2 d_p^2$ (since $d_p^2 = (1 + c_p)/(1 - c_p)$) and $2 u d_p^2 < 2(2 c_p - 1) < 1 + c_p$. Consequently, the strict walls of $H_{4 + m}(p, q)$ at scale $s$ have exact characterization:
+
+\begin{itemize}[leftmargin=1.8em]
+\item $A_{i_1} \bowtie_s A_{i_2} \iff i_1 - i_2 \equiv \pm 1 \pmod{p}$ (unconditionally, by $u(1 + d_p^2) < 1$);
+\item $B_{\ell_1} \bowtie_s B_{\ell_2} \iff \ell_1 - \ell_2 \equiv \pm 1 \pmod{q}$ and $u(1 + d_q^2) < 1$;
+\item $A_i \bowtie_s B_\ell \iff u(d_p^2 + d_q^2) < 1$;
+\item $A_i \bowtie_s C_{j, \pm}$ always (by $u(1 + d_p^2) < 1$); $B_\ell \bowtie_s C_{j, \pm} \iff u(1 + d_q^2) < 1$; and $C_{j_1, \epsilon_1} \bowtie_s C_{j_2, \epsilon_2} \iff j_1 \ne j_2$ (by $2 u < 1$).
+\end{itemize}
+
+Summing gives the three strict-wall degrees
+\begin{equation}\label{eq:22}
+\begin{aligned}
+\deg_s(A_i) &= 2 m + 2 + q\,\mathbf{1}_{u(d_p^2 + d_q^2) < 1}, \\
+\deg_s(B_\ell) &= p\,\mathbf{1}_{u(d_p^2 + d_q^2) < 1} + (2 m + 2)\,\mathbf{1}_{u(1 + d_q^2) < 1}, \\
+\deg_s(C_{j, \pm}) &= 2 m + p - 2 + q\,\mathbf{1}_{u(1 + d_q^2) < 1}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Infinite Family of Non-Tiling Four-Dimensional Uniform Duoprisms]\label{thm:duo}
+For all integers $p \ge 7$ and $q \ge 3$ satisfying
+\begin{equation}\label{eq:23}
+\cot^2(\pi/p) \le \bigl(2\cos(2\pi/p) - 1\bigr)\cot^2(\pi/q),
+\end{equation}
+the duoprism $D_{p, q}$ has $|D_{p, q}| = p q$, is a convex uniform $4$-polytope, is not a hemipolytope, and does not tile $\mathbb{H}^4$. For every $p \ge 7$, the set of $q \ge 3$ such that $D_{p, q}$ is a non-hemi convex uniform $4$-polytope failing to tile $\mathbb{H}^4$ is infinite. In particular, the $98$-vertex uniform duoprism $D_{7, 14}$ is a non-hemi convex uniform $4$-polytope that does not tile $\mathbb{H}^4$.
+\end{theorem}
+
+\begin{proof}
+Uniformity, cardinality $p q$, and non-hemi status of $D_{p, q} = H_4(p, q)$ are immediate from~\eqref{eq:9}: the dihedral product $D_p \times D_q \subset \mathrm{O}(4)$ acts transitively on $D_{p, q}$, the $p$ facets $A_i$ are uniform $q$-gonal prisms and the $q$ facets $B_\ell$ are uniform $p$-gonal prisms (each of edge length $2$), and the unique circumcenter $0$ has positive distance $d_p, d_q > 0$ from every facet hyperplane. Suppose toward a contradiction that $D_{p, q}$ tiles $\mathbb{H}^4$ at scale $s > 0$, and put $u = s^2$, so~\eqref{eq:21} and~\eqref{eq:22} hold with $m = 0$.
+
+\emph{Step 1: Type preservation under facet gluing.} Let $h \in \mathrm{O}^+(1, 4)$ satisfy $\kappa_h(\Phi_{A_i}) = \Phi_{a'}$; we claim $a'$ is also of Type A. Suppose $a' = B_\ell$. By Lemma~\ref{lem:ridge}(1) and~\eqref{eq:22} with $m = 0$, $2 + q\,\mathbf{1}_{u(d_p^2 + d_q^2) < 1} = p\,\mathbf{1}_{u(d_p^2 + d_q^2) < 1} + 2\,\mathbf{1}_{u(1 + d_q^2) < 1}$. Since $7 \le p < q$ and $u(d_p^2 + d_q^2) < 1 \implies u(1 + d_q^2) < 1$, the regime $u(d_p^2 + d_q^2) < 1$ gives $2 + q = p + 2$ (impossible) and the regime $u(1 + d_q^2) \ge 1$ gives $2 = 0$ (impossible). In the sole intermediate regime $u(1 + d_q^2) < 1 \le u(d_p^2 + d_q^2)$, both $\Phi_{A_i}$ and $\Phi_{B_\ell}$ have exactly two strict walls: $\{A_{i + 1}, A_{i - 1}\}$ and $\{B_{\ell + 1}, B_{\ell - 1}\}$. Computing the unique pair inner product from~\eqref{eq:19} and $\cos(4\pi/r) = 2 c_r^2 - 1$ yields the exact identity
+\[
+\bigl[W_s(A_i, A_{i + 1}), W_s(A_i, A_{i - 1})\bigr] = \frac{-1 - u + u d_p^2}{1 - u(1 + d_p^2)} = -1 - \frac{2 u}{1 - u(1 + d_p^2)},
+\]
+and the same formula with $d_q$ in place of $d_p$ for $B_\ell$. Since $0 < d_p < d_q$ and $u > 0$, we have $1 - u(1 + d_q^2) < 1 - u(1 + d_p^2)$, so $[W_s(B_\ell, B_{\ell + 1}), W_s(B_\ell, B_{\ell - 1})] < [W_s(A_i, A_{i + 1}), W_s(A_i, A_{i - 1})]$, contradicting Lemma~\ref{lem:ridge}(1).
+
+Next suppose $\kappa_h(\Phi_{A_i}) = \Phi_{A_{i'}}$ and $h(W_s(A_i, A_{i \pm 1})) = W_s(A_{i'}, b')$; we claim $b'$ is of Type A (not $B_{\ell'}$). If $b' = B_{\ell'}$, then $u(d_p^2 + d_q^2) < 1$ and the set of distinct values $\mathrm{Spec}(x, w) = \{[W_s(x, w), W_s(x, w')] : w' \ne w,\, x \bowtie_s w'\}$ satisfies $|\mathrm{Spec}(A_i, A_{i \pm 1})| \le 3$ (at most one value from the other adjacent $A$-wall and one common value from all orthogonal $B$-walls), whereas $|\mathrm{Spec}(A_{i'}, B_{\ell'})| \ge \lfloor q/2 \rfloor \ge 4$ (since $q > p \ge 7$ implies $q \ge 8$, and $[W_s(A_{i'}, B_{\ell'}), W_s(A_{i'}, B_{\ell' + t})] = (\cos(2\pi t/q)(1 - u d_p^2) - u d_q^2)/(1 - u(d_p^2 + d_q^2))$ is strictly decreasing for $1 \le t \le \lfloor q/2 \rfloor$), contradicting $\mathrm{Spec}(A_i, A_{i \pm 1}) = \mathrm{Spec}(A_{i'}, B_{\ell'})$.
+
+\emph{Step 2: Pure Type $(A, A)$ ridge cycle and angle contradiction.} Pick any tile $i_0$ and apply Lemma~\ref{lem:ridge}(2) to the strict wall $A_0 \bowtie_s A_1$. By induction along the cycle using Step 1, every pair $(a_r, b_r)$ ($0 \le r \le K$) consists of two adjacent Type A facets, so $\theta_r = \theta_{p p}(u)$ with
+\begin{equation}\label{eq:24}
+\theta_{p p}(u) = \arccos\left(\frac{u d_p^2 - c_p}{1 - u d_p^2}\right) > \arccos\left(-\frac{1}{2}\right) = \frac{2\pi}{3},
+\end{equation}
+because $(u d_p^2 - c_p)/(1 - u d_p^2) < -1/2 \iff u d_p^2 < 2 c_p - 1$, which holds by~\eqref{eq:21}. Since $K + 1 \ge 3$,~\eqref{eq:20} yields $2\pi = (K + 1)\theta_{p p}(u) \ge 3\theta_{p p}(u) > 2\pi$, a contradiction.
+
+\emph{Step 3: Infinitude and explicit witness $(p, q) = (7, 14)$.} For fixed $p \ge 7$, $2 c_p - 1 > 0$ and $\tan(\pi/q) \to 0^+$ as $q \to \infty$ (indeed $\tan(\pi/q) < 2\pi/q$ for large $q$), so~\eqref{eq:23} holds for all sufficiently large $q$. For $(p, q) = (7, 14)$, rigorous polynomial bounds on $\cos(2\pi/7)$ (via $8 c_7^3 + 4 c_7^2 - 4 c_7 - 1 = 0$) and $d_{14} = \cot(\pi/14)$ give $c_7 > 31/50$, $d_7^2 = (1 + c_7)/(1 - c_7) < 13/3$, and $d_{14}^2 > 19$, so $(2 c_7 - 1) d_{14}^2 > (6/25) \cdot 19 = 114/25 > 13/3 > d_7^2$, establishing~\eqref{eq:23} and $|D_{7, 14}| = 98$.
+\end{proof}
+
+\begin{theorem}[All-Dimension Non-Tiling Duoprism Hyperprisms]\label{thm:hprism}
+For every integer $n \ge 4$, the uniform duoprism hyperprism $H_n(7, 14) = D_{7, 14} \times [-1, 1]^{n - 4} \subset \mathbb{R}^n$ is a convex uniform $n$-polytope, is not a hemipolytope, and does not tile $\mathbb{H}^n$.
+\end{theorem}
+
+\begin{proof}
+Write $n = 4 + m$ with $m \ge 0$; for $m = 0$ this is Theorem~\ref{thm:duo}, so assume $m \ge 1$, suppose $H_{4 + m}(7, 14)$ tiles $\mathbb{H}^{4 + m}$ at scale $s > 0$ ($u = s^2 < d_{14}^{-2} < 1/19$), and keep~\eqref{eq:21}--\eqref{eq:22} with $(p, q) = (7, 14)$.
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Facet-type invariance:} by~\eqref{eq:22} with $p = 7$, $q = 14$, $m \ge 1$, $\deg_s(C_{j, \pm}) = 2 m + 5 + 14\,\mathbf{1}_{u(1 + d_{14}^2) < 1}$ never equals $\deg_s(A_i) = 2 m + 2 + 14\,\mathbf{1}_{u(d_7^2 + d_{14}^2) < 1}$ or $\deg_s(B_\ell) = 7\,\mathbf{1}_{u(d_7^2 + d_{14}^2) < 1} + (2 m + 2)\,\mathbf{1}_{u(1 + d_{14}^2) < 1}$, so gluing preserves Type C. Gluing also preserves Type A by~\eqref{eq:22} except possibly in the intermediate regime $u(1 + d_{14}^2) < 1 \le u(d_7^2 + d_{14}^2)$ where $\deg_s(A_i) = \deg_s(B_\ell) = 2 m + 2$; there every pair of distinct strict walls of $A_i$ (adjacent $A$-walls, opposite or orthogonal $C$-walls, or a mixed $(A, C)$-pair) has relative inner product at least $(-1 - u + u d_7^2)/(1 - u(1 + d_7^2))$, strictly larger than $[W_s(B_\ell, B_{\ell + 1}), W_s(B_\ell, B_{\ell - 1})] = (-1 - u + u d_{14}^2)/(1 - u(1 + d_{14}^2))$.
+\item \emph{Relative-wall exclusion of Type B and $(C, C)$:} on a Type A facet, any non-$B$ wall $b$ has $|\mathrm{Spec}(A_i, b)| \le 4$ whereas any $B$-wall has $|\mathrm{Spec}(A_{i'}, B_{\ell'})| \ge 5$, so $(A, A)$ and $(A, C)$ transitions can move only to $(A, A)$ or $(A, C)$. On a Type C facet, an $A$-wall cannot map to a $B$-wall (since $|\mathrm{Spec}(C, A_i)| \le 5 < 7 \le |\mathrm{Spec}(C, B_{\ell'})|$) and cannot map to an orthogonal $C$-wall $C_{j_2, \epsilon_2}$ (since every element of $\mathrm{Spec}(C_{j', \epsilon'}, C_{j_2, \epsilon_2})$ is strictly negative, whereas $[W_s(C, A_i), W_s(C, A_{i + 1})] = (c_7(1 - u) - u d_7^2)/(1 - u(1 + d_7^2)) > 0$ for $u < 1/19$, $c_7 > 31/50$, $d_7^2 < 13/3$); hence $(C, A)$ transitions always stay $(C, A)$ (meaning the exiting wall is Type A, so the next sector begins with Type A).
+\end{itemize}
+
+Applying Lemma~\ref{lem:ridge}(2) to the strict wall $A_0 \bowtie_s A_1$, every sector $(a_r, b_r)$ ($0 \le r \le K$) has type $(A, A)$, $(A, C)$, or $(C, A)$. Moreover, $r \mapsto r + 1$ restricts to a bijection from $\{r : (a_r, b_r) \in A \times C\}$ onto $\{r : (a_r, b_r) \in C \times A\}$ (since $(a_0, b_0) = (A_0, A_1)$ and the closing relation $\kappa_{h_K}(\Phi_{b_K}) = \Phi_{A_1}$ forbids $b_K \in C$). Letting $k_1 \ge 1$ be the number of $(A, A)$ sectors and $k_2 \ge 0$ the number of $(A, C)$ sectors,~\eqref{eq:20} becomes
+\begin{equation}\label{eq:25}
+k_1\,\theta_{7, 7}(u) + 2 k_2\,\theta_{7, C}(u) = 2\pi, \qquad \theta_{7, C}(u) = \arccos\left(\frac{u d_7}{\sqrt{1 - u d_7^2}\,\sqrt{1 - u}}\right).
+\end{equation}
+
+Now $\theta_{7, 7}(u) \in (2\pi/3, 5\pi/7)$ (by~\eqref{eq:24} and $u > 0$), while $0 < u < 1/19$ and $d_7^2 < 13/3$ yield $0 < u d_7 / (\sqrt{1 - u d_7^2}\sqrt{1 - u}) < 3/20 < (\sqrt{5} - 1)/8 = \frac{1}{2}\sin(\pi/10) \le \sin(\pi/20) = \cos(9\pi/20)$, so $\theta_{7, C}(u) \in (9\pi/20, \pi/2)$ and $2\theta_{7, C}(u) \in (9\pi/10, \pi)$. Checking all three cases of $k_2$ refutes~\eqref{eq:25}: if $k_2 = 0$, then $k_1 \le 2$ gives $k_1 \theta_{7, 7} < 10\pi/7 < 2\pi$ while $k_1 \ge 3$ gives $k_1 \theta_{7, 7} > 2\pi$; if $k_2 = 1$, then $k_1 = 1$ gives $\theta_{7, 7} + 2\theta_{7, C} < 5\pi/7 + \pi < 2\pi$ while $k_1 \ge 2$ gives $2\theta_{7, 7} + 2\theta_{7, C} > 4\pi/3 + 9\pi/10 = 67\pi/30 > 2\pi$; and if $k_2 \ge 2$, then $k_1 \theta_{7, 7} + 2 k_2 \theta_{7, C} > 2\pi/3 + 9\pi/5 = 37\pi/15 > 2\pi$.
+\end{proof}
+
+Table~\ref{tab:1} displays the minimal obstructed parameter $q_{\min}(p)$ satisfying~\eqref{eq:23} for representative values of $p \ge 7$, together with the four critical squared-scale thresholds $u_{\mathrm{id}} = (2 + d_p^2 + d_q^2)^{-1}$ (ideal vertices), $u_{p q} = (d_p^2 + d_q^2)^{-1}$ (ideal $(p, q)$-ridges), $u_{q q} = (1 + d_q^2)^{-1}$ (ideal $(q, q)$-ridges), and $u_{\max} = d_q^{-2}$ (Type B facet horizon), as well as the accessible $(p, p)$-ridge dihedral interval across $u \in (0, u_{\max})$. Because $2\cos(2\pi/p) - 1 = 1 - 4\pi^2/p^2 + O(p^{-4})$ approaches $1$ from below, $q_{\min}(p) = p + 1$ holds for all $p \ge 21$ (the first instance is $(21, 22)$; note $q_{\min}(7) = 14 > q_{\min}(8) = 13$ because $2\cos(2\pi/7) - 1 \approx 0.246980$ is much smaller than $2\cos(\pi/4) - 1 = \sqrt{2} - 1 \approx 0.414214$).
+
+\begin{table}[ht]
+\centering
+\caption{Minimal obstructed parameter $q_{\min}(p)$ satisfying~\eqref{eq:23} in Theorem~\ref{thm:duo}, with $|D_{p, q}| = p q$, squared-scale regime thresholds, and full $(p, p)$-ridge dihedral interval on $(0, u_{\max})$.}\label{tab:1}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{ccccccc}
+\hline
+$(p, q)$ & $p q$ & $u_{\mathrm{id}}$ & $u_{p q}$ & $u_{q q}$ & $u_{\max}$ & $\theta_{p p}$ on $(0, u_{\max})$ (deg) \\
+\hline
+$(7, 14)$ & $98$ & $0.039204$ & $0.042539$ & $0.049516$ & $0.052095$ & $(120.958, 128.571)$ \\
+$(8, 13)$ & $104$ & $0.041171$ & $0.044865$ & $0.057272$ & $0.060751$ & $(123.130, 135.000)$ \\
+$(9, 13)$ & $117$ & $0.038448$ & $0.041651$ & $0.057272$ & $0.060751$ & $(124.602, 140.000)$ \\
+$(10, 13)$ & $130$ & $0.035800$ & $0.038561$ & $0.057272$ & $0.060751$ & $(123.378, 144.000)$ \\
+$(11, 14)$ & $154$ & $0.030493$ & $0.032473$ & $0.049516$ & $0.052095$ & $(126.790, 147.273)$ \\
+$(12, 14)$ & $168$ & $0.028471$ & $0.030190$ & $0.049516$ & $0.052095$ & $(120.782, 150.000)$ \\
+$(15, 17)$ & $255$ & $0.018957$ & $0.019704$ & $0.033764$ & $0.034944$ & $(128.201, 156.000)$ \\
+$(21, 22)$ & $462$ & $0.010594$ & $0.010823$ & $0.020254$ & $0.020672$ & $(120.445, 162.857)$ \\
+$(23, 24)$ & $552$ & $0.008879$ & $0.009039$ & $0.017037$ & $0.017332$ & $(123.416, 164.348)$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Complete Proper-Ridge Classification of Equal Duoprisms}\label{sec:equal}
+
+In contrast to the unequal-inradius family of Theorem~\ref{thm:duo}, an equal duoprism $D_{p, p}$ has a single facet inradius $d_p = \cot(\pi/p)$ across all $2 p$ facets, with two ridge angles parametrized by $w = s^2 d_p^2 \in (0, 1)$: the $p$-gon ridge angle $\theta_{p p}(s) = \arccos((w - c_p)/(1 - w))$ ($c_p = \cos(2\pi/p)$) and the orthogonal square-ridge angle $\theta_{p p}^\perp(s) = \arccos(w/(1 - w))$. Every ridge meets the closed ball $\overline{\mathbb{K}^4}$ if and only if $2 w \le 1$, with compact tiles for $w < d_p^2 / (2(1 + d_p^2)) = \frac{1}{2}\cos^2(\pi/p)$, ideal vertices at $w = \frac{1}{2}\cos^2(\pi/p)$, and ideal square ridges at $w = 1/2$. Call $s > 0$ \emph{proper-ridge admissible} for $D_{p, p}$ if $2 s^2 d_p^2 \le 1$, $\theta_{p p}(s) = 2\pi/k$ for some integer $k \ge 3$, and either $2 s^2 d_p^2 = 1$ or $\theta_{p p}^\perp(s) = 2\pi/m$ for some integer $m \ge 3$.
+
+\begin{theorem}[Proper-Ridge Classification of Equal Uniform Duoprisms]\label{thm:equal}
+For every integer $p \ge 3$, there exists a proper-ridge admissible scale $s > 0$ for $D_{p, p}$ if and only if $p \in \{4, 6, 8\}$. Specifically:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item for $p = 4$ ($d_4 = 1$), $s_4 = \varphi^{-3/2} = \sqrt{\sqrt{5} - 2}$ is proper-ridge admissible with $\theta_{4, 4}(s_4) = \theta_{4, 4}^\perp(s_4) = 2\pi/5$ (realizing the compact order-$5$ tesseractic honeycomb $\{4, 3, 3, 5\}$~\cite{Cox56});
+\item for $p = 6$ ($d_6 = \sqrt{3}$), $s_6 = 1/\sqrt{6}$ is proper-ridge admissible with $2 s_6^2 d_6^2 = 1$ and $\theta_{6, 6}(s_6) = \pi/2$ (hyperideal vertices with ideal square ridges and four hexagonal prisms per hexagonal ridge);
+\item for $p = 8$ ($d_8 = 1 + \sqrt{2}$), $s_8 = \sqrt{5\sqrt{2} - 7}$ is proper-ridge admissible with $\theta_{8, 8}(s_8) = 2\pi/3$ and $\theta_{8, 8}^\perp(s_8) = \pi/4$ (compact vertices, since $s_8^2 R_{8, 8}^2 = 4(3\sqrt{2} - 4) \approx 0.970563 < 1$, realizing Wendy Krieger's compact octagonal duoprismatic tetracomb).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verification of the three witnesses is direct algebraic evaluation: for $p = 4$, $w_4 = \sqrt{5} - 2 < 1/2$ and $w_4 / (1 - w_4) = (\sqrt{5} - 1)/4 = \cos(2\pi/5)$ (and more generally $w = \cos(2\pi/k)/(1 + \cos(2\pi/k))$ for each $k \ge 5$, hyperideal for $k \ge 6$); for $p = 6$, $w_6 = 1/2 = c_6$ gives $\theta_{6, 6}(s_6) = \arccos(0) = \pi/2$; for $p = 8$, $d_8^2 = 3 + 2\sqrt{2}$ and $s_8^2 = 5\sqrt{2} - 7$ give $w_8 = \sqrt{2} - 1 < 1/2$, $(w_8 - \sqrt{2}/2)/(1 - w_8) = -1/2 = \cos(2\pi/3)$, and $w_8 / (1 - w_8) = \sqrt{2}/2 = \cos(\pi/4)$.
+
+Conversely, assume $p \ge 3$ admits a proper-ridge admissible scale $s > 0$ with $w = s^2 d_p^2 \in (0, 1/2]$ and $\theta_{p p}(s) = 2\pi/k$ ($k \ge 3$), and set $c_k = \cos(2\pi/k) > -1$. Solving $(w - c_p)/(1 - w) = c_k$ yields
+\begin{equation}\label{eq:26}
+w = \frac{c_p + c_k}{1 + c_k}, \qquad \frac{w}{1 - w} = \frac{c_p + c_k}{1 - c_p}.
+\end{equation}
+
+Since $0 < w \le 1/2$ and $1 + c_k > 0$, we obtain $-c_k < c_p \le (1 - c_k)/2$. As $c_k \ge -1/2$ for all $k \ge 3$, this forces $c_p \le 3/4$: however, for every $p \ge 9$, $\cos(2\pi/p) \ge \cos(2\pi/9) > 3/4$ (verified algebraically from $\cos(2\pi/3) = -1/2$ and the triple-angle identity $\cos(3\theta) = 4\cos^3\theta - 3\cos\theta$, since $4(3/4)^3 - 3(3/4) = -9/16 < -1/2$), eliminating every $p \ge 9$ at once. For $p = 3$, we have $c_3 = -1/2$, so $c_k = (w + 1/2)/(1 - w) \in (1/2, 1)$ (as $w > 0$ and $\theta_{3, 3} = 2\pi/k > 0$), which forces $w < 1/4 < 1/2$; hence the square-ridge angle must satisfy $w/(1 - w) = c_m$ for some integer $m \ge 3$, giving $c_k = (3 c_m + 1)/2 < 1$ and $0 < c_m < 1/3$. This isolates $m = 5$ ($c_5 = (\sqrt{5} - 1)/4$, since $c_3 = -1/2$, $c_4 = 0$, and $c_m \ge 1/2$ for $m \ge 6$), yielding $c_k = (1 + 3\sqrt{5})/8 \approx 0.963525$, which lies strictly between $\cos(2\pi/23) \approx 0.962917$ and $\cos(2\pi/24) = \cos(\pi/12) = \sqrt{2 + \sqrt{3}}/2 \approx 0.965926$, leaving no integer $k \ge 3$.
+
+Only $p = 5$ and $p = 7$ remain (see Table~\ref{tab:2}):
+
+\begin{itemize}[leftmargin=1.8em]
+\item \emph{Case $p = 5$:} $c_5 = (\sqrt{5} - 1)/4 \in (0.309, 0.310)$. The inequality $-c_5 < c_k \le 1 - 2 c_5 = (3 - \sqrt{5})/2 \approx 0.382$ restricts $k$ to $\{4, 5\}$ (since $c_3 = -1/2 < -c_5$ and $c_m \ge 1/2$ for $m \ge 6$). In both subcases $2 w < 1$, so we must have $c_m = (c_5 + c_k)/(1 - c_5)$ for some $m \ge 3$: for $k = 4$ ($c_4 = 0$), $c_m = (\sqrt{5} - 1)/(5 - \sqrt{5}) = 1/\sqrt{5} \approx 0.4472$, strictly between $c_5 \approx 0.3090$ and $c_6 = 1/2$; for $k = 5$ ($c_k = c_5$), $c_m = 2/\sqrt{5} \approx 0.8944$, strictly between $c_{13} = \cos(2\pi/13) \approx 0.8855$ and $c_{14} = \cos(\pi/7) \approx 0.9010$ (verified directly via the Chebyshev degree-$5$ and degree-$7$ polynomials without numerical tables).
+\item \emph{Case $p = 7$:} $c_7 = \cos(2\pi/7) \in (0.6234, 0.6235)$ satisfies $1 - 2 c_7 \in (-0.2470, -0.2469)$, forcing $c_k \le 1 - 2 c_7 < 0$ and hence uniquely $k = 3$ ($c_3 = -1/2$). Then $w = 2 c_7 - 1 < 1/2$, so $c_m = (c_7 - 1/2)/(1 - c_7) \in (0.3279, 0.3281)$, which lies strictly between $c_5 = (\sqrt{5} - 1)/4 < 0.3093$ and $c_6 = 1/2$, leaving no integer $m \ge 3$.
+\end{itemize}
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\caption{Equal uniform duoprisms $D_{p, p}$ ($3 \le p \le 10$): inradius $d_p = \cot(\pi/p)$, squared-scale thresholds $u_{\mathrm{id}}$, $u_{\mathrm{rg}} = 1/(2 d_p^2)$, and $u_{\max} = 1/d_p^2$, proper-ridge angle range $\theta_{p p}$ on $(0, u_{\mathrm{rg}}]$, and status under Theorem~\ref{thm:equal}.}\label{tab:2}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccccccl}
+\hline
+$p$ & $d_p$ & $u_{\mathrm{id}}$ & $u_{\mathrm{rg}}$ & $u_{\max}$ & $\theta_{p p}$ range (deg) & Proper-ridge status \\
+\hline
+$3$ & $0.577350$ & $0.375000$ & $1.500000$ & $3.000000$ & $[0.000, 60.000)$ & None ($\theta_{3, 3} < 60^\circ$) \\
+$4$ & $1.000000$ & $0.250000$ & $0.500000$ & $1.000000$ & $[0.000, 90.000)$ & Admissible ($u_4 = 0.236068$) \\
+$5$ & $1.376382$ & $0.172746$ & $0.263932$ & $0.527864$ & $[67.544, 108.000)$ & None ($\theta^\perp = 63.435^\circ, 26.565^\circ$) \\
+$6$ & $1.732051$ & $0.125000$ & $0.166667$ & $0.333333$ & $[90.000, 120.000)$ & Admissible ($u_6 = 0.166667$) \\
+$7$ & $2.076521$ & $0.094128$ & $0.115957$ & $0.231914$ & $[104.299, 128.571)$ & None ($\theta^\perp = 70.853^\circ$) \\
+$8$ & $2.414214$ & $0.073223$ & $0.085786$ & $0.171573$ & $[114.470, 135.000)$ & Admissible ($u_8 = 0.071068$) \\
+$9$ & $2.747477$ & $0.058489$ & $0.066237$ & $0.132474$ & $[122.147, 140.000)$ & None ($\theta_{9, 9} > 120^\circ$) \\
+$10$ & $3.077684$ & $0.047746$ & $0.052786$ & $0.105573$ & $[128.173, 144.000)$ & None ($\theta_{10, 10} > 120^\circ$) \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Golden Dihedral Resonance of the Conway--Guy Grand Antiprism}\label{sec:grand}
+
+Theorem~\ref{thm:duo} motivates examining sporadic non-Wythoffian uniform $4$-polytopes, notably the $100$-vertex, $320$-facet \emph{grand antiprism} discovered by Conway and Guy~\cite{CG67} (see also Coxeter~\cite{Cox85}), obtained from the $600$-cell by removing two orthogonal rings of ten vertices each and bounded by $20$ regular pentagonal antiprisms (arranged in two interlocking tubes of $10$) and $300$ regular tetrahedra. Normalized to unit circumradius ($R = 1$) with golden ratio $\varphi = (1 + \sqrt{5})/2$, its two facet inradii and three adjacent normal inner products are
+\begin{equation}\label{eq:27}
+d_1 = \frac{\varphi}{2}, \qquad d_2 = \frac{\varphi^2}{2\sqrt{2}}, \qquad
+c_1 = \frac{\varphi}{2}, \qquad c_2 = \sqrt{\frac{5}{8}}, \qquad c_3 = \frac{1 + 3\sqrt{5}}{8},
+\end{equation}
+corresponding respectively to the pentagonal-antiprism inradius $d_1$, the tetrahedral inradius $d_2 > d_1$, two adjacent pentagonal antiprisms sharing a regular pentagonal ridge ($c_1$), a pentagonal antiprism and a tetrahedron sharing a triangular ridge ($c_2$), and two adjacent tetrahedra sharing a triangular ridge ($c_3$; note that $(d_2, d_2, c_1)$ is the facet pair of the regular $120$-cell). We prove an exact golden-ratio resonance and simultaneous Diophantine isolation for the parameter system~\eqref{eq:27}.
+
+\begin{theorem}[Golden-Ratio Dihedral Resonance and Diophantine Isolation]\label{thm:grand}
+With $d_1, d_2, c_1, c_2, c_3$ defined by~\eqref{eq:27}, let $s_* = \sqrt{4/\varphi^3}$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em]
+\item $s_*^2 = 4(\sqrt{5} - 2) \approx 0.944272$, $0 < s_* < 1$, and $s_* < d_2^{-1} = 2\sqrt{2}/\varphi^2$ (compact scale inside the tetrahedral facet horizon);
+\item for every $s \in (0, 2\sqrt{2}/\varphi^2)$, there exists an integer $k \ge 3$ with $\theta_s(d_1, d_1, c_1) = 2\pi/k$ if and only if $s = s_*$;
+\item at $s = s_*$, all four hyperbolic dihedral angles lock simultaneously to exact rational multiples of $\pi$:
+\begin{equation}\label{eq:28}
+\theta_{s_*}(d_1, d_1, c_1) = \frac{2\pi}{3}, \quad
+\theta_{s_*}(d_1, d_2, c_2) = \frac{3\pi}{5}, \quad
+\theta_{s_*}(d_2, d_2, c_3) = \frac{4\pi}{5}, \quad
+\theta_{s_*}(d_2, d_2, c_1) = \frac{\pi}{2};
+\end{equation}
+\item for all nonnegative integers $k_1, k_2, k_3, k_4 \in \mathbb{N}$,
+\begin{equation}\label{eq:29}
+k_1\,\theta_{s_*}(d_1, d_1, c_1) + k_2\,\theta_{s_*}(d_1, d_2, c_2) + (k_3 + 1)\,\theta_{s_*}(d_2, d_2, c_3) + k_4\,\pi = 2\pi
+\end{equation}
+holds if and only if $(k_1, k_2, k_3, k_4) = (0, 2, 0, 0)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Using $\varphi^2 = \varphi + 1$ and $\varphi^3 = 2 + \sqrt{5} = (\sqrt{5} - 2)^{-1}$, we have $s_*^2 = 4(\sqrt{5} - 2) \in (0.944, 0.945) \subset (0, 1)$, and $s_*^2 d_2^2 = \varphi/2 \approx 0.809017 < 1$ gives $s_* < 2\sqrt{2}/\varphi^2$.
+
+(3) Set $u_* = s_*^2 = 4/\varphi^3$. Using $\varphi^{-1} = (\sqrt{5} - 1)/2$, direct algebraic simplification yields $u_* d_1^2 = \varphi^{-1} = (\sqrt{5} - 1)/2$, $1 - u_* d_1^2 = (3 - \sqrt{5})/2$, $u_* d_2^2 = \varphi/2$, $1 - u_* d_2^2 = (3 - \sqrt{5})/4$, $u_* d_1 d_2 = \sqrt{2}/2$, and $\sqrt{1 - u_* d_1^2}\sqrt{1 - u_* d_2^2} = (3 - \sqrt{5})/(2\sqrt{2})$. Substituting into~\eqref{eq:5} produces the four exact cosines:
+
+\begin{itemize}[leftmargin=1.8em]
+\item $(u_* d_1^2 - c_1)/(1 - u_* d_1^2) = -1/2 = \cos(2\pi/3)$;
+\item $(u_* d_1 d_2 - c_2)/(\sqrt{1 - u_* d_1^2}\sqrt{1 - u_* d_2^2}) = (2 - \sqrt{5})/(3 - \sqrt{5}) = -(\sqrt{5} - 1)/4 = -\cos(2\pi/5) = \cos(3\pi/5)$;
+\item $(u_* d_2^2 - c_3)/(1 - u_* d_2^2) = ((1 - \sqrt{5})/8)/((3 - \sqrt{5})/4) = -\varphi/2 = -\cos(\pi/5) = \cos(4\pi/5)$;
+\item $(u_* d_2^2 - c_1)/(1 - u_* d_2^2) = 0 = \cos(\pi/2)$, recovering the right-angled compact $120$-cell honeycomb $\{5, 3, 3, 4\}$ at the very same scale $s_*$~\cite{Cox56}.
+\end{itemize}
+
+(2) For any $s \in (0, 2\sqrt{2}/\varphi^2)$, $s^2 d_1^2 < (8/\varphi^4)(\varphi^2/4) = 2/\varphi^2 = 3 - \sqrt{5} < \varphi/2 = c_1 < 1$, so $f(s) = (s^2 d_1^2 - c_1)/(1 - s^2 d_1^2)$ satisfies $-\varphi/2 < f(s) < 0$. If $\theta_s(d_1, d_1, c_1) = 2\pi/k$ with $k \ge 3$, then $\cos(2\pi/k) = f(s) < 0$, which forces $k = 3$ uniquely (since $\cos(2\pi/4) = 0$ and $\cos(2\pi/k) > 0$ for all $k \ge 5$). Solving $f(s) = -1/2$ gives $s^2 d_1^2 = 2 c_1 - 1 = (\sqrt{5} - 1)/2 = s_*^2 d_1^2$, hence $s = s_*$.
+
+(4) Substituting~\eqref{eq:28} into~\eqref{eq:29} and multiplying by $15/\pi$ converts~\eqref{eq:29} into the linear Diophantine equation $10 k_1 + 9 k_2 + 12(k_3 + 1) + 15 k_4 = 30$, or $10 k_1 + 9 k_2 + 12 k_3 + 15 k_4 = 18$. Then $k_1 \in \{0, 1\}$; $k_1 = 1$ fails modulo $3$ ($9 k_2 + 12 k_3 + 15 k_4 = 8$), while $k_1 = 0$ reduces to $3 k_2 + 4 k_3 + 5 k_4 = 6$, whose unique solution in $\mathbb{N}^3$ is $(k_2, k_3, k_4) = (2, 0, 0)$.
+\end{proof}
+
+\emph{Geometric significance of Theorem~\ref{thm:grand}.} Geometrically, at $s = s_*$ the single turn $4\pi/5 + 3\pi/5 + 3\pi/5 = 2\pi$ of~\eqref{eq:29} shows that a single $(d_2, d_2, c_3)$ tetrahedral dihedral angle can close to $2\pi$ only when flanked by two $(d_1, d_2, c_2)$ antiprism-tetrahedron angles (even allowing arbitrary flat $\pi$ contributions); it breaks down whenever a $(d_2, d_2, c_3)$ ridge is forced to pair with a second $(d_2, d_2, c_3)$ angle ($k_3 \ge 1$, as occurs across the twenty inter-tube tetrahedral rings of the grand antiprism where two tetrahedra have no adjacent pentagonal antiprism at the shared face). Table~\ref{tab:3} summarizes the numerical profile of the four dihedral angles across $u \in (0, u_{\max})$; note again that our formalization certifies parts~(1)--(4) of Theorem~\ref{thm:grand} on~\eqref{eq:27}--\eqref{eq:29}, while the full negative answer to~\cite{Seb22} is proved unconditionally via Theorems~\ref{thm:duo} and~\ref{thm:hprism} without relying on the grand antiprism.
+
+\begin{table}[ht]
+\centering
+\caption{Dihedral angles~\eqref{eq:5} for the Conway--Guy grand antiprism parameters~\eqref{eq:27} ($d_1 = 0.809017$, $d_2 = 0.925615$) at the Euclidean limit $u \to 0^+$, the unique golden resonance $u_* = 4/\varphi^3 = 0.944272$ ($s_* = 0.971737$), and the facet horizon $u_{\max} = 8/\varphi^4 = 1.167184$ ($s_{\max} = 1.080363$).}\label{tab:3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{lccccc}
+\hline
+Pair $(d_a, d_b, c)$ & $c$ & $u \to 0^+$ (deg) & $u = u_*$ (exact) & $u = u_*$ (deg) & $u \to u_{\max}^-$ (deg) \\
+\hline
+$(d_1, d_1, c_1)$ & $0.809017$ & $144.000$ & $2\pi/3$ & $120.000$ & $101.010$ \\
+$(d_1, d_2, c_2)$ & $0.790569$ & $142.239$ & $3\pi/5$ & $108.000$ & $0.000$ \\
+$(d_2, d_2, c_3)$ & $0.963525$ & $164.478$ & $4\pi/5$ & $144.000$ & $0.000$ \\
+$(d_2, d_2, c_1)$ & $0.809017$ & $144.000$ & $\pi/2$ & $90.000$ & $0.000$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Sharp Dimension Dichotomy and Negative Resolution}\label{sec:dich}
+
+Combining the classification-free positive theorems of Section~\ref{sec:pos} with the all-dimension duoprism and hyperprism counterexamples of Section~\ref{sec:obs} settles the question across every dimension $n \ge 2$.
+
+\begin{theorem}[Sharp Hyperbolic Tiling Dimension Dichotomy]\label{thm:dich}
+For every integer $n \ge 2$, the statement that every non-hemi convex uniform $n$-polytope tiles $\mathbb{H}^n$ holds if and only if $n = 2$ or $n = 3$.
+\end{theorem}
+
+\begin{proof}
+If $n = 2$, apply Theorem~\ref{thm:dim2}; if $n = 3$, apply Theorem~\ref{thm:dim3}. Conversely, if $n \ge 2$ and $n \notin \{2, 3\}$, then $n \ge 4$, and Theorem~\ref{thm:hprism} supplies the explicit finite set $V = H_n(7, 14) \subset \mathbb{R}^n$, which is a convex uniform $n$-polytope, is not a hemipolytope, and does not tile $\mathbb{H}^n$.
+\end{proof}
+
+\begin{theorem}[Negative Resolution of the Universal Hyperbolic Tiling Problem]\label{thm:neg}
+It is false that for every $n \ge 2$ and every finite set $V \subset \mathbb{R}^n$ that is a convex uniform $n$-polytope and not a hemipolytope, $V$ tiles $\mathbb{H}^n$.
+\end{theorem}
+
+\begin{proof}
+Specialize to $n = 4 \ge 2$ and the $98$-vertex uniform duoprism $V = D_{7, 14}$ of Theorem~\ref{thm:duo} (or to any $n \ge 4$ and $V = H_n(7, 14)$ of Theorem~\ref{thm:hprism}).
+\end{proof}
+
+\section{Formal Verification and Declaration Index}\label{sec:index}
+
+Every definition, geometric lemma, trigonometric inequality, and theorem in Sections~\ref{sec:intro}--\ref{sec:dich} has been completely formalized and mechanically verified from first principles in the standalone module \texttt{Mathoverflow420743.lean}. The module contains no unproved assumptions, no extra hypotheses, and no boolean-reflection or search overrides, and every exported theorem depends solely on the standard classical axioms of propositional extensionality, classical choice, and quotient soundness.
+
+{\raggedright
+Within the namespace \texttt{Mathoverflow420743}, the public specification layer consists of twenty-one strictly ascending definitions: \texttt{IsPolytope\allowbreak Facet} (\leandecl{43}), \texttt{IsUniform\allowbreak Polytope} (\leandecl{55}), \texttt{IsCircumcenter} (\leandecl{76}), \texttt{IsHemipolytope} (\leandecl{82}), \texttt{minkowski\allowbreak Inner} (\leandecl{88}), \texttt{IsHyperbolic\allowbreak Isometry} (\leandecl{95}), \texttt{kleinBall} (\leandecl{101}), \texttt{kleinAct} (\leandecl{105}), \texttt{IsFacet\allowbreak Support} (\leandecl{112}), \texttt{hypTile} (\leandecl{123}), \texttt{hypTile\allowbreak Interior} (\leandecl{128}), \texttt{hypFacet} (\leandecl{133}), \texttt{TilesHyperbolic\allowbreak Space} (\leandecl{143}), \texttt{hypDihedral\allowbreak Angle} (\leandecl{163}), \texttt{duoprism\allowbreak Vertex} (\leandecl{170}), \texttt{duoprism} (\leandecl{180}), \texttt{duoprism\allowbreak Hyperprism\allowbreak Vertex} (\leandecl{185}), \texttt{duoprism\allowbreak Hyperprism} (\leandecl{197}), \texttt{goldenRatio} (\leandecl{203}), \texttt{IsEqual\allowbreak Duoprism\allowbreak Proper\allowbreak Admissible} (\leandecl{211}), and \texttt{IsProjective\allowbreak Uniform\allowbreak Duoprism} (\leandecl{227}). Table~\ref{tab:4} lists the exact correspondence between the ten main theorems of this paper and the ten exported theorems of \texttt{Mathoverflow420743.lean}.
+\par}
+
+\begin{table}[ht]
+\centering
+\caption{Correspondence between the theorems of this paper and the ten exported theorems in \texttt{Mathoverflow420743.lean}.}\label{tab:4}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lll}
+\hline
+Result & Exported theorem (in \texttt{Mathoverflow420743}) & Line anchor \\
+\hline
+Theorem~\ref{thm:cartan} & \texttt{lorentz\_cartan\_fixed\_point} & \leandecl{663} \\
+Theorem~\ref{thm:rigid} & \texttt{projective\_duoprism\_hyperbolic\_rigidity} & \leandecl{768} \\
+Theorem~\ref{thm:dim2} & \texttt{uniform\_polygon\_tiles\_hyperbolic\_plane} & \leandecl{1907} \\
+Theorem~\ref{thm:dim3} & \texttt{uniform\_polyhedron\_tiles\_hyperbolic\_three\_space} & \leandecl{2815} \\
+Theorem~\ref{thm:duo} & \texttt{duoprism\_uniform\_nonhemi\_and\_no\_hyperbolic\_tiling} & \leandecl{7334} \\
+Theorem~\ref{thm:hprism} & \texttt{duoprism\_hyperprism\_no\_hyperbolic\_tiling} & \leandecl{7421} \\
+Theorem~\ref{thm:equal} & \texttt{equal\_duoprism\_proper\_ridge\_classification} & \leandecl{7704} \\
+Theorem~\ref{thm:grand} & \texttt{grand\_antiprism\_golden\_resonance} & \leandecl{7878} \\
+Theorem~\ref{thm:dich} & \texttt{hyperbolic\_tiling\_dimension\_dichotomy} & \leandecl{8034} \\
+Theorem~\ref{thm:neg} & \texttt{not\_every\_nonhemi\_uniform\_polytope\_tiles\_hyperbolic\_space} & \leandecl{8052} \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{CG67}
+J.~H.~Conway and M.~J.~T.~Guy, \emph{Four-dimensional Archimedean polytopes}, Proceedings of the Colloquium on Convexity (Copenhagen, 1965), K\o benhavns Univ.\ Mat.\ Inst., Copenhagen, 1967, 38--39.
+
+\bibitem{Cox56}
+H.~S.~M.~Coxeter, \emph{Regular honeycombs in hyperbolic space}, Proceedings of the International Congress of Mathematicians (Amsterdam, 1954), vol.~III, Noordhoff, Groningen, 1956, 155--169.
+
+\bibitem{Cox73}
+H.~S.~M.~Coxeter, \emph{Regular Polytopes}, 3rd ed., Dover Publications, New York, 1973.
+
+\bibitem{Cox85}
+H.~S.~M.~Coxeter, \emph{Regular and semi-regular polytopes.\ II}, Math.\ Z.\ 188 (1985), no.~4, 559--591. \url{https://doi.org/10.1007/BF01161657}
+
+\bibitem{CLM54}
+H.~S.~M.~Coxeter, M.~S.~Longuet-Higgins, and J.~C.~P.~Miller, \emph{Uniform polyhedra}, Philos.\ Trans.\ Roy.\ Soc.\ London Ser.\ A 246 (1954), no.~916, 401--450. \url{https://doi.org/10.1098/rsta.1954.0003}
+
+\bibitem{Gru03}
+B.~Gr\"unbaum, \emph{Convex Polytopes}, 2nd ed., Graduate Texts in Mathematics, vol.~221, Springer-Verlag, New York, 2003. \url{https://doi.org/10.1007/978-1-4613-0019-9}
+
+\bibitem{Joh18}
+N.~W.~Johnson, \emph{Geometries and Transformations}, Cambridge University Press, Cambridge, 2018. \url{https://doi.org/10.1017/9781316216477}
+
+\bibitem{Rat19}
+J.~G.~Ratcliffe, \emph{Foundations of Hyperbolic Manifolds}, 3rd ed., Graduate Texts in Mathematics, vol.~149, Springer, Cham, 2019. \url{https://doi.org/10.1007/978-3-030-31597-9}
+
+\bibitem{Seb22}
+Daniel Sebald, \emph{Can every non-hemi uniform polytope tile hyperbolic space?}, MathOverflow question 420743, posted 20~April 2022. \url{https://mathoverflow.net/questions/420743}
+
+\bibitem{Vin85}
+E.~B.~Vinberg, \emph{Hyperbolic reflection groups}, Russian Math.\ Surveys 40 (1985), no.~1, 31--75. \url{https://doi.org/10.1070/RM1985v040n01ABEH003527}
+
+\end{thebibliography}
+
+\end{document}
